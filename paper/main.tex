@@ -1,0 +1,742 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\DeclareUrlCommand{\code}{\ttfamily\small}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+
+\title{\bfseries Exact Discrete-to-Integral Inequality Geometry:\\
+Carleman--Redheffer Pad\'e Refinements, Finite-$N$ Hardy and Copson Dual Deficit Identities, Hilbert Matrix Schur--Midpoint Spectral Envelopes, and Sharp Even/Odd Two-Endpoint Discrete Opial Inequalities}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Classical inequalities of Carleman, Hardy, Copson, Hilbert, and Opial are traditionally proved by asymptotic limiting arguments that discard finite-dimensional boundary structure and leave the nonnegative gap unquantified. We establish a unified collection of five exact, finite-$N$, sum-of-squares and convexity-deficit frameworks that replace asymptotic estimates with explicit identities, non-asymptotic spectral sandwiches, and exact equality rigidity:
+\begin{enumerate}
+  \item \emph{Carleman--Redheffer finite-$N$ deficit and two-sided continued-fraction Pad\'e envelope for $(1+1/x)^x$:} pairing the exact telescoping weight identity $\prod_{k=1}^n k(1+1/k)^k = (n+1)^n$ with all-positive shifted second-derivative polynomials, we prove $e\frac{144x^2+60x-5}{144x^2+132x-5} < (1+1/x)^x < e\frac{12x+5}{12x+11} < e\frac{2x+1}{2x+2}$ for all $x \ge 1$, tightening Yang--Xie's $O(x^{-2})$ upper Carleman weight to $O(x^{-3})$ and establishing a complementary $O(x^{-4})$ lower bound.
+  \item \emph{Exact finite-$N$ discrete Hardy $L^2$ deficit identity and dual Hardy--Copson Gram geometry:} we prove $4\sum_{n=1}^N a_n^2 - \sum_{n=1}^N (S_n/n)^2 = 2N t_N^2 + \sum_{n=1}^N \frac{t_n^2}{2n-1} + \sum_{n=2}^N 2(n-1)(2n-1)\bigl(t_{n-1} - \frac{2n}{2n-1}t_n\bigr)^2$ ($t_n = S_n/n$), with exact equality in the strengthened finite-$N$ Hardy inequality attained for every $N \ge 1$ by the forward Wallis sequence $t_n \propto (2n-1)!!/(2n)!!$. We derive exact integer symmetric tridiagonal inverses for both $A^{(N)} = C_N^{\top} C_N$ ($[(A^{(N)})^{-1}]_{kk} = 2k^2 - 2k + 1$, zero boundary exception) and $B^{(N)} = C_N C_N^{\top}$ ($B^{(N)}_{mn} = 1/\max(m,n)$), their common inverse trace $N(2N^2+1)/3$, and the unconditional non-asymptotic spectral sandwich $4 - (4H_N^{(3/2)} - H_N^{(2)})/H_N \le \lambda_{\max}(A^{(N)}) = \lambda_{\max}(B^{(N)}) \le 4 - 2/N$.
+  \item \emph{Exact finite-$N$ discrete Copson dual $L^2$ deficit identity:} for $T_k = \sum_{n=k}^N b_n/n$ ($T_{N+1}=0$), we establish $4\sum_{k=1}^N b_k^2 - \sum_{k=1}^N T_k^2 = \frac{8N^3}{2N+1}T_N^2 + \sum_{k=1}^N \frac{T_k^2}{2k+1} + \sum_{k=1}^{N-1} 2k(2k+1)\bigl(T_{k+1} - \frac{2k}{2k+1}T_k\bigr)^2$, with exact finite-$N$ equality attained by the reciprocal Wallis sequence $T_k \propto (2k-2)!!/(2k-1)!!$.
+  \item \emph{Hilbert matrix Schur--midpoint spectral ceiling and partial-fraction inverse law:} strict convexity of $f_c(t) = (t+c)^{-1}t^{-1/2}$ ($f_c''(t) = (3c^2+10ct+15t^2)/(4t^{5/2}(c+t)^3) > 0$) yields a three-line proof of the non-asymptotic ceiling $\lambda_{\max}(H^{(N)}) < \pi - 2\arctan((2N)^{-1/2})$ for every $N \ge 1$, complemented by a partial-fraction proof of $\mathbf{1}^{\top}(H^{(N)})^{-1}\mathbf{1} = N^2$, the exact Cauchy determinant step $\det H^{(N+1)}/\det H^{(N)} = ((2N+1)\binom{2N}{N}^2)^{-1}$, and diagonal conditioning lower bounds.
+  \item \emph{Quantitative discrete Opial--Beesack--Lasota SOS deficits and sharp even/odd two-endpoint midpoint law:} we establish exact 1-endpoint right, left, and midpoint sum-of-squares deficit identities and prove the sharp two-endpoint symmetric midpoint Opial inequality $\sum_{k=1}^N \frac{|x_{k-1}|+|x_k|}{2}|x_k - x_{k-1}| \le \frac{\lfloor N/2\rfloor\lceil N/2\rceil}{N}\sum_{k=1}^N (x_k - x_{k-1})^2$ for \emph{every} integer $N \ge 2$ (both even $N/4$ and odd $(N^2-1)/(4N)$) via a five-step exact nonnegative decomposition.
+\end{enumerate}
+All algebraic, structural-induction, and discrete-variational certificates are machine-checked in standalone zero-Mathlib Lean~4.36.0 (26/26 theorems, \texttt{-DwarningAsError=true}, \texttt{0 sorry}, core axioms only) and cross-verified by an AST-audited zero-float SymPy suite (6/6 \texttt{pytest} passing).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The classical inequalities of Carleman~\cite{Carleman1923}, Hardy~\cite{Hardy1920,Hardy1925}, Copson~\cite{Copson1927,Copson1928}, Hilbert~\cite{Hilbert1894,Schur1911}, and Opial~\cite{Opial1960} occupy a central place in mathematical analysis~\cite{HLP1934,KufnerMaligrandaPersson2007,AgarwalPang1995}. In their canonical infinite-dimensional or continuous formulations, each inequality carries a sharp constant---$e$ for Carleman, $4$ for $L^2$ Hardy and Copson, $\pi$ for the Hilbert bilinear form, and $h/4$ for two-endpoint Opial on $[0,h]$---approached asymptotically but never attained by any nonzero finite-energy sequence (except in Opial's boundary-value problem, where symmetric tents are extremal).
+
+For finite truncations of dimension $N$, however, classical proofs frequently obscure three fundamental geometric objects: (i)~the exact \emph{nonnegative deficit identity} separating the left- and right-hand sides, (ii)~the \emph{finite-$N$ boundary weights and exact extremal vectors} that annihilate the interior squared deficit, and (iii)~the \emph{inverse Gram matrix structure} governing non-asymptotic spectral enclosures and conditioning~\cite{Wilf1970,Choi1983,Todd1954}.
+
+The purpose of this paper is to exhibit a unified, elementary, and completely explicit finite-$N$ deficit geometry across all five classical families. Our contributions are organized into five main theorems (Sections~\ref{sec:carleman}--\ref{sec:opial}):
+\begin{itemize}
+  \item \textbf{Theorem~\ref{thm:carleman}} derives the exact finite-$N$ Carleman--Redheffer AM--GM deficit identity and pairs it with a two-sided continued-fraction Pad\'e envelope for $(1+1/x)^x$ whose second-derivative sign certificates reduce to polynomials with strictly positive coefficients, tightening the classical $1 - 1/(2x+2)$ upper weight~\cite{XieZhong2000,JohanssonPerssonWedestig2003} from $O(x^{-2})$ to $O(x^{-3})$ and establishing a matching $O(x^{-4})$ lower bound for all $x \ge 1$.
+  \item \textbf{Theorem~\ref{thm:hardy}} proves an exact finite-$N$ discrete Hardy $L^2$ sum-of-squares deficit identity with explicit interior weight $(2n-1)^{-1}$ and boundary term $2N t_N^2$, identifies the forward Wallis sequence $t_n \propto (2n-1)!!/(2n)!!$ as the unique exact finite-$N$ extremal, derives closed-form integer tridiagonal inverses for both $A^{(N)} = C_N^{\top} C_N$ and $B^{(N)} = C_N C_N^{\top}$ with common trace $N(2N^2+1)/3$, and establishes an unconditional two-sided non-asymptotic spectral sandwich converging to $4$.
+  \item \textbf{Theorem~\ref{thm:copson}} establishes the exact dual finite-$N$ Copson $L^2$ deficit identity with interior weight $(2k+1)^{-1}$ and boundary term $\frac{8N^3}{2N+1}T_N^2$, showing that the \emph{reciprocal} Wallis sequence $T_k \propto (2k-2)!!/(2k-1)!!$ annihilates every interior square identically for every $N \ge 1$.
+  \item \textbf{Theorem~\ref{thm:hilbert}} uses strict convexity of $f_c(t) = (t+c)^{-1}t^{-1/2}$ in a three-line midpoint-rule proof of the closed-form non-asymptotic spectral ceiling $\lambda_{\max}(H^{(N)}) < \pi - 2\arctan((2N)^{-1/2})$, alongside a partial-fraction residue proof of $\mathbf{1}^{\top}(H^{(N)})^{-1}\mathbf{1} = N^2$, the exact Cauchy determinant recurrence, and diagonal conditioning lower bounds.
+  \item \textbf{Theorem~\ref{thm:opial}} gives exact finite-$N$ 1-endpoint right, left, and midpoint Opial sum-of-squares deficits and proves the sharp two-endpoint symmetric midpoint Opial inequality with constant $C_N^{\mathrm{mid}} = \lfloor N/2\rfloor\lceil N/2\rceil/N$ ($N/4$ for even $N$, $(N^2-1)/(4N)$ for odd $N$) for \emph{every} $N \ge 2$ via a five-step exact nonnegative decomposition.
+\end{itemize}
+
+Section~\ref{sec:verification} documents the standalone zero-Mathlib Lean~4.36.0 formalization (26 audited theorems) and AST-audited zero-float SymPy verification suite, providing a complete 1:1 traceability map (Table~\ref{tab:traceability}) and explicit scope boundary.
+
+% ============================================================================
+\section{Carleman--Redheffer Finite-\texorpdfstring{$N$}{N} Deficit and Two-Sided Continued-Fraction Pad\'e Envelope}\label{sec:carleman}
+
+Let $a_1, \dots, a_N \ge 0$ and define the AM--GM deficit of nonnegative numbers $z_1, \dots, z_n$ by
+\begin{equation}\label{eq:amgm_def}
+  \mathcal{D}_{\mathrm{AM\text{-}GM}}(z_1,\dots,z_n)
+  := \sum_{k=1}^n z_k - n\,(z_1 z_2 \cdots z_n)^{1/n} \ge 0,
+\end{equation}
+which vanishes if and only if $z_1 = \dots = z_n$. Following Redheffer's telescoping-weight principle~\cite{Redheffer1967,JohanssonPerssonWedestig2003}, choose positive weights
+\begin{equation}\label{eq:carleman_weights}
+  c_k := k\left(1 + \frac{1}{k}\right)^k \qquad (k \ge 1).
+\end{equation}
+
+\begin{theorem}[Carleman--Redheffer Finite-$N$ Deficit and Sharp Pad\'e Envelope]\label{thm:carleman}
+Let $N \ge 1$ and $a_1,\dots,a_N \ge 0$.
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Exact finite-$N$ deficit identity and rigidity.} The cumulative weight product satisfies $\prod_{k=1}^n c_k = (n+1)^n$ for every $n \ge 1$, and
+  \begin{equation}\label{eq:carleman_deficit}
+    \begin{aligned}
+      \sum_{k=1}^N \left(1 + \frac{1}{k}\right)^k &\left(1 - \frac{k}{N+1}\right) a_k
+      - \sum_{n=1}^N (a_1 a_2 \cdots a_n)^{1/n} \\
+      &= \sum_{n=1}^N \frac{1}{n(n+1)}\,\mathcal{D}_{\mathrm{AM\text{-}GM}}(c_1 a_1,\dots,c_n a_n) \ge 0,
+    \end{aligned}
+  \end{equation}
+  with equality if and only if there exists $\lambda \ge 0$ such that $a_k = \lambda / c_k$ for all $1 \le k \le N$.
+  \item[\textnormal{(b)}] \emph{Two-sided continued-fraction Pad\'e envelope for $(1+1/x)^x$.} Define the rational approximants
+  \begin{equation}\label{eq:pade_weights}
+    \begin{aligned}
+      W_L(x) &:= \frac{144x^2 + 60x - 5}{144x^2 + 132x - 5}, \qquad
+      W_U(x) := \frac{12x + 5}{12x + 11} = 1 - \frac{1}{2x + \frac{11}{6}}, \\
+      W_{\mathrm{YX}}(x) &:= \frac{2x + 1}{2x + 2} = 1 - \frac{1}{2x + 2}.
+    \end{aligned}
+  \end{equation}
+  Then $(1 + 1/x)^x < e\,W_U(x) < e\,W_{\mathrm{YX}}(x)$ holds for every $x > 0$, and $e\,W_L(x) < (1 + 1/x)^x$ holds for every $x \ge 1$. Moreover, as $x \to \infty$,
+  \begin{align}
+    f_U(x) &:= x\ln\!\left(1 + \frac{1}{x}\right) - 1 - \ln W_U(x) = -\frac{5}{288 x^3} + \frac{67}{2160 x^4} + O(x^{-5}), \label{eq:fu_asymp}\\
+    g_L(x) &:= x\ln\!\left(1 + \frac{1}{x}\right) - 1 - \ln W_L(x) = \frac{17}{2160 x^4} - \frac{3089}{207360 x^5} + O(x^{-6}). \label{eq:gl_asymp}
+  \end{align}
+  \item[\textnormal{(c)}] \emph{Sharpened finite-$N$ Carleman inequality.} Whenever $a_1,\dots,a_N \ge 0$ are not all zero,
+  \begin{equation}\label{eq:carleman_sharp}
+    \sum_{n=1}^N (a_1 a_2 \cdots a_n)^{1/n}
+    < e\sum_{k=1}^N \frac{12k + 5}{12k + 11}\left(1 - \frac{k}{N+1}\right) a_k
+    < e\sum_{k=1}^N \frac{2k + 1}{2k + 2}\left(1 - \frac{k}{N+1}\right) a_k.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} By induction on $n \ge 1$,
+\[
+  \prod_{k=1}^n c_k = \prod_{k=1}^n \frac{k(k+1)^k}{k^k} = \prod_{k=1}^n \frac{(k+1)^k}{k^{k-1}} = (n+1)^n.
+\]
+Hence $(c_1\cdots c_n)^{1/n} = n + 1$, so $(a_1\cdots a_n)^{1/n} = \frac{1}{n+1}(c_1 a_1\cdots c_n a_n)^{1/n}$. Substituting the definition $(c_1 a_1\cdots c_n a_n)^{1/n} = \frac{1}{n}\sum_{k=1}^n c_k a_k - \frac{1}{n}\mathcal{D}_{\mathrm{AM\text{-}GM}}(c_1 a_1,\dots,c_n a_n)$, summing over $n = 1,\dots,N$, and interchanging the order of summation gives
+\begin{align*}
+  \sum_{n=1}^N \frac{1}{n(n+1)}\sum_{k=1}^n c_k a_k
+  &= \sum_{k=1}^N c_k a_k \sum_{n=k}^N \left(\frac{1}{n} - \frac{1}{n+1}\right) \\
+  &= \sum_{k=1}^N c_k a_k \left(\frac{1}{k} - \frac{1}{N+1}\right)
+  = \sum_{k=1}^N \left(1+\frac{1}{k}\right)^k\left(1 - \frac{k}{N+1}\right)a_k,
+\end{align*}
+establishing~\eqref{eq:carleman_deficit}. Equality holds iff $\mathcal{D}_{\mathrm{AM\text{-}GM}}(c_1 a_1,\dots,c_n a_n) = 0$ for every $1 \le n \le N$, i.e., $c_1 a_1 = \dots = c_N a_N = \lambda$.
+
+\emph{Part (b).} Expanding the reciprocal deficit at infinity reveals the continued-fraction structure
+\begin{equation}\label{eq:cf_exp}
+  \frac{1}{1 - e^{-1}(1 + 1/x)^x} = 2x + \frac{11}{6} - \frac{5}{72x} + \frac{17}{540 x^2} + O(x^{-3}).
+\end{equation}
+Truncating~\eqref{eq:cf_exp} at $2x + \frac{11}{6}$ yields $W_U(x)$, while truncating at $2x + \frac{11}{6} - \frac{5}{72x}$ yields $W_L(x)$. Direct differentiation gives the exact rational second derivatives
+\begin{align}
+  f_U''(x) &= -\frac{4320 x^2 + 7296 x + 3025}{x(x+1)^2 (12x+5)^2 (12x+11)^2}, \label{eq:fupp}\\
+  g_L''(x) &= \frac{67682304 x^5 + 123690240 x^4 + 58821120 x^3 + 2210400 x^2 - 297600 x - 625}{x(x+1)^2 (144x^2 + 60x - 5)^2 (144x^2 + 132x - 5)^2}. \label{eq:glpp}
+\end{align}
+For all $x > 0$, every term in the numerator of~\eqref{eq:fupp} is positive, so $f_U''(x) < 0$. Because $\lim_{x\to\infty} f_U(x) = \lim_{x\to\infty} f_U'(x) = 0$, strict concavity implies $f_U'(x) > 0$ and hence $f_U(x) < 0$ for all $x > 0$, proving $(1+1/x)^x < e\,W_U(x)$.
+
+For $g_L''(x)$, substituting $x = 1 + u$ ($u \ge 0$) transforms the numerator of~\eqref{eq:glpp} into
+\[
+  67682304 u^5 + 462101760 u^4 + 1230405120 u^3 + 1597638240 u^2 + 1013759040 u + 252105839 > 0,
+\]
+whose six coefficients are all strictly positive integers, while $144x^2 + 60x - 5 \ge 199 > 0$ for $x \ge 1$. Thus $g_L''(x) > 0$ on $[1,\infty)$; combined with $\lim_{x\to\infty} g_L(x) = \lim_{x\to\infty} g_L'(x) = 0$, strict convexity implies $g_L'(x) < 0$ and $g_L(x) > 0$ for all $x \ge 1$, proving $e\,W_L(x) < (1+1/x)^x$. The strict ordering $W_L(x) < W_U(x) < W_{\mathrm{YX}}(x)$ follows from the exact constant-numerator identities
+\begin{align*}
+  W_U(x) - W_L(x) &= \frac{30}{(12x+11)(144x^2+132x-5)} > 0, \\
+  W_{\mathrm{YX}}(x) - W_U(x) &= \frac{1}{2(x+1)(12x+11)} > 0 \qquad (x \ge 1).
+\end{align*}
+Series expansion at $x \to \infty$ yields~\eqref{eq:fu_asymp}--\eqref{eq:gl_asymp}.
+
+\emph{Part (c).} Combining~\eqref{eq:carleman_deficit} with $(1+1/k)^k < e\,W_U(k) < e\,W_{\mathrm{YX}}(k)$ for each $1 \le k \le N$ (strict because $1 - \frac{k}{N+1} > 0$ for every $k \le N$ and at least one $a_k > 0$) yields~\eqref{eq:carleman_sharp}.
+\end{proof}
+
+\begin{remark}
+Because $W_U(x)$ matches the $O(x^{-1})$ and $O(x^{-2})$ terms of $e^{-1}(1+1/x)^x$ whereas $W_{\mathrm{YX}}(x) = 1 - \frac{1}{2x+2}$~\cite{XieZhong2000} differs at $O(x^{-2})$, the upper approximation error drops by a full order of magnitude (e.g.\ at $x = 15$, $|W_U - e^{-1}(1+1/x)^x| \approx 4.44\times 10^{-6}$ versus $1.68\times 10^{-4}$ for $W_{\mathrm{YX}}$, while $|e^{-1}(1+1/x)^x - W_L| \approx 1.33\times 10^{-7}$; see Figure~\ref{fig:envelopes}a).
+\end{remark}
+
+% ============================================================================
+\section{Exact Finite-\texorpdfstring{$N$}{N} Discrete Hardy \texorpdfstring{$L^2$}{L2} Deficit Identity and Dual Gram Matrices}\label{sec:hardy}
+
+For any vector $a = (a_1,\dots,a_N)^{\top} \in \R^N$, let $S_n := \sum_{k=1}^n a_k$ and $t_n := S_n / n$ denote its Ces\`aro averages ($t_0 := 0$), so $a_n = n t_n - (n-1)t_{n-1}$ for all $1 \le n \le N$. Let $C_N \in \R^{N\times N}$ be the lower-triangular Ces\`aro averaging matrix with entries $(C_N)_{nk} = 1/n$ for $1 \le k \le n \le N$ and $0$ otherwise, so $(C_N a)_n = t_n$. We study the dual positive-definite Gram matrices
+\begin{equation}\label{eq:gram_defs}
+  A^{(N)} := C_N^{\top} C_N, \qquad B^{(N)} := C_N C_N^{\top},
+\end{equation}
+which have entries $A^{(N)}_{ij} = \sum_{k=\max(i,j)}^N k^{-2}$ and $B^{(N)}_{ij} = 1/\max(i,j)$. Let $H_N^{(s)} := \sum_{k=1}^N k^{-s}$ denote the $N$-th generalized harmonic number ($H_N := H_N^{(1)}$).
+
+\begin{theorem}[Finite-$N$ Discrete Hardy Deficit, Forward Wallis Rigidity, and Dual Gram Geometry]\label{thm:hardy}
+For every integer $N \ge 1$ and every $a \in \R^N$ with Ces\`aro averages $t_n = S_n/n$:
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Exact finite-$N$ Hardy $L^2$ deficit identity.}
+  \begin{equation}\label{eq:hardy_deficit}
+    4\sum_{n=1}^N a_n^2 - \sum_{n=1}^N t_n^2
+    = 2N t_N^2 + \sum_{n=1}^N \frac{t_n^2}{2n - 1}
+      + \sum_{n=2}^N 2(n-1)(2n-1)\left(t_{n-1} - \frac{2n}{2n-1}\,t_n\right)^2.
+  \end{equation}
+  \item[\textnormal{(b)}] \emph{Strengthened Hardy inequality and exact forward Wallis rigidity.}
+  \begin{equation}\label{eq:hardy_strengthened}
+    \sum_{n=1}^N \left(1 + \frac{1}{2n-1}\right) t_n^2 + 2N t_N^2 \le 4\sum_{n=1}^N a_n^2,
+  \end{equation}
+  with equality for a given $N \ge 1$ if and only if $t_n = c\,\frac{(2n-1)!!}{(2n)!!}$ for all $1 \le n \le N$ (equivalently $a_1 = c/2$ and $a_n = \frac{c}{2}\frac{(2n-3)!!}{(2n-2)!!}$ for $2 \le n \le N$).
+  \item[\textnormal{(c)}] \emph{Exact tridiagonal inverses and spectral invariants of $A^{(N)}$ and $B^{(N)}$.} The Gram matrices $A^{(N)}$ and $B^{(N)}$ are isospectral, with $\det A^{(N)} = \det B^{(N)} = (N!)^{-2}$, $\Tr(A^{(N)}) = \Tr(B^{(N)}) = H_N$, and $\Tr((B^{(N)})^2) = 2H_N - H_N^{(2)}$. Their inverses are exact integer symmetric tridiagonal matrices:
+  \begin{align}
+    [(A^{(N)})^{-1}]_{ij} &=
+    \begin{cases}
+      2i^2 - 2i + 1 & (i = j,\ 1 \le i \le N), \\
+      -\min(i,j)^2 & (|i - j| = 1), \\
+      0 & (|i - j| \ge 2),
+    \end{cases} \label{eq:Ainv}\\
+    [(B^{(N)})^{-1}]_{ij} &=
+    \begin{cases}
+      2i^2 & (i = j < N), \\
+      N^2 & (i = j = N), \\
+      -\min(i,j)(\min(i,j)+1) & (|i - j| = 1), \\
+      0 & (|i - j| \ge 2),
+    \end{cases} \label{eq:Binv}
+  \end{align}
+  sharing the exact common inverse trace $\Tr((A^{(N)})^{-1}) = \Tr((B^{(N)})^{-1}) = \frac{N(2N^2 + 1)}{3}$.
+  \item[\textnormal{(d)}] \emph{Unconditional non-asymptotic spectral sandwiches.} For every $N \ge 1$,
+  \begin{equation}\label{eq:hardy_spec_sandwich}
+    4 - \frac{4H_N^{(3/2)} - H_N^{(2)}}{H_N} \le \lambda_{\max}(A^{(N)}) = \lambda_{\max}(B^{(N)}) \le 4 - \frac{2}{N},
+  \end{equation}
+  and
+  \begin{equation}\label{eq:hardy_lmin_sandwich}
+    \frac{3}{N(2N^2 + 1)} \le \lambda_{\min}(A^{(N)}) = \lambda_{\min}(B^{(N)}) \le \frac{1}{2N^2 - 2N + 1}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Introduce the telescoping potential $2n t_n^2 - 2(n-1) t_{n-1}^2$. Since $t_0 = 0$, summing over $n = 1,\dots,N$ yields $\sum_{n=1}^N (2n t_n^2 - 2(n-1)t_{n-1}^2) = 2N t_N^2$. For each $n \ge 1$, substituting $a_n = n t_n - (n-1)t_{n-1}$ gives the exact per-step identity
+\begin{align*}
+  4a_n^2 - t_n^2 &+ 2(n-1)t_{n-1}^2 - 2n t_n^2 \\
+  &= 2(n-1)(2n-1)t_{n-1}^2 - 8n(n-1)t_{n-1} t_n + (4n^2 - 2n - 1)t_n^2 \\
+  &= 2(n-1)(2n-1)\left(t_{n-1} - \frac{2n}{2n-1}\,t_n\right)^2
+     + \left(4n^2 - 2n - 1 - \frac{8n^2(n-1)}{2n-1}\right) t_n^2.
+\end{align*}
+Simplifying the coefficient of $t_n^2$ gives $\frac{(4n^2-2n-1)(2n-1) - 8n^2(n-1)}{2n-1} = \frac{1}{2n-1}$. Summing over $n = 1,\dots,N$ (noting that the $n=1$ squared factor has prefactor $2(1-1)(1) = 0$) proves~\eqref{eq:hardy_deficit}.
+
+\emph{Part (b).} Dropping the nonnegative squared sum in~\eqref{eq:hardy_deficit} yields~\eqref{eq:hardy_strengthened}, with equality iff $t_{n-1} = \frac{2n}{2n-1}t_n$ for all $2 \le n \le N$, i.e., $t_n = t_1 \prod_{j=2}^n \frac{2j-1}{2j} = 2t_1 \frac{(2n-1)!!}{(2n)!!}$.
+
+\emph{Part (c).} Because $C_N$ is lower-triangular with diagonal entries $1, 1/2, \dots, 1/N$, $\det A^{(N)} = \det B^{(N)} = (\det C_N)^2 = (N!)^{-2}$, and $A^{(N)}, B^{(N)}$ share all eigenvalues and traces: $\Tr(B^{(N)}) = \sum_{i=1}^N 1/i = H_N$, while
+\[
+  \Tr((B^{(N)})^2) = \sum_{i,j=1}^N \frac{1}{\max(i,j)^2} = \sum_{m=1}^N \frac{2m - 1}{m^2} = 2H_N - H_N^{(2)}.
+\]
+Since $C_N^{-1}$ is lower-bidiagonal with $(C_N^{-1})_{kk} = k$ and $(C_N^{-1})_{k,k-1} = -(k-1)$, we compute $(A^{(N)})^{-1} = C_N^{-1}(C_N^{-1})^{\top}$ and $(B^{(N)})^{-1} = (C_N^{-1})^{\top} C_N^{-1}$ directly:
+\begin{align*}
+  [(A^{(N)})^{-1}]_{ii} &= i^2 + (i-1)^2 = 2i^2 - 2i + 1 \quad (1 \le i \le N), &
+  [(A^{(N)})^{-1}]_{i,i+1} &= -i^2, \\
+  [(B^{(N)})^{-1}]_{ii} &= i^2 + i^2\mathbf{1}_{i<N}, &
+  [(B^{(N)})^{-1}]_{i,i+1} &= -i(i+1).
+\end{align*}
+Remarkably, $(A^{(N)})^{-1}$ has \emph{zero boundary exception} at $i = N$. Summing the diagonals yields $\sum_{k=1}^N (2k^2 - 2k + 1) = \sum_{k=1}^{N-1} 2k^2 + N^2 = \frac{N(2N^2+1)}{3}$.
+
+\emph{Part (d).} From~\eqref{eq:hardy_strengthened}, using $2N t_N^2 \ge 0$ and $\frac{1}{2n-1} \ge \frac{1}{2N-1}$ for all $1 \le n \le N$, we obtain $\bigl(1 + \frac{1}{2N-1}\bigr)\sum_{n=1}^N t_n^2 \le 4\sum_{n=1}^N a_n^2$, so
+\[
+  \lambda_{\max}(A^{(N)}) \le \frac{4}{1 + 1/(2N-1)} = \frac{4(2N-1)}{2N} = 4 - \frac{2}{N}.
+\]
+For the lower bound, apply the Rayleigh quotient to $B^{(N)}$ with test vector $v_k = k^{-1/2}$ ($\|v\|_2^2 = H_N$):
+\[
+  v^{\top} B^{(N)} v
+  = \sum_{k=1}^N \frac{1}{k}\left(\frac{1}{k} + 2\sum_{j=1}^{k-1} \frac{1}{\sqrt{jk}}\right)
+  = H_N^{(2)} + 2\sum_{k=1}^N k^{-3/2} \sum_{j=1}^{k-1} j^{-1/2}.
+\]
+Because $t \mapsto t^{-1/2}$ is strictly decreasing on $(0,\infty)$, $j^{-1/2} \ge \int_j^{j+1} t^{-1/2}\,dt = 2(\sqrt{j+1} - \sqrt{j})$ for every $j \ge 1$; telescoping gives $\sum_{j=1}^{k-1} j^{-1/2} \ge 2(\sqrt{k} - 1)$. Substituting yields
+\[
+  v^{\top} B^{(N)} v \ge H_N^{(2)} + 4\sum_{k=1}^N k^{-3/2}(\sqrt{k} - 1) = 4H_N - 4H_N^{(3/2)} + H_N^{(2)},
+\]
+and dividing by $H_N$ proves~\eqref{eq:hardy_spec_sandwich}. Finally, since $(A^{(N)})^{-1} \succ 0$, $\lambda_{\min}(A^{(N)})^{-1} = \lambda_{\max}((A^{(N)})^{-1})$ is bounded below by its largest diagonal entry $[(A^{(N)})^{-1}]_{NN} = 2N^2 - 2N + 1$ and above by $\Tr((A^{(N)})^{-1}) = N(2N^2+1)/3$, proving~\eqref{eq:hardy_lmin_sandwich}.
+\end{proof}
+
+\begin{remark}
+Because $H_N^{(3/2)} < \zeta(3/2) \approx 2.6124$ and $H_N \sim \ln N \to \infty$, the elementary two-sided sandwich~\eqref{eq:hardy_spec_sandwich} simultaneously yields a self-contained four-line proof that $\lim_{N\to\infty} \|C_N\|_2^2 = 4$ (sharpness of Hardy's constant~\cite{Hardy1920,Elliott1926,KufnerMaligrandaPersson2007}). Furthermore, \eqref{eq:hardy_spec_sandwich}--\eqref{eq:hardy_lmin_sandwich} imply the condition-number lower bound $\kappa_2(A^{(N)}) \ge (2N^2-2N+1)\bigl(4 - (4H_N^{(3/2)}-H_N^{(2)})/H_N\bigr)$.
+\end{remark}
+
+% ============================================================================
+\section{Exact Finite-\texorpdfstring{$N$}{N} Discrete Copson Dual \texorpdfstring{$L^2$}{L2} Deficit Identity}\label{sec:copson}
+
+For any vector $b = (b_1,\dots,b_N)^{\top} \in \R^N$, Copson's dual tail operator~\cite{Copson1927,Copson1928} is $T_k := (C_N^{\top} b)_k = \sum_{n=k}^N \frac{b_n}{n}$ for $1 \le k \le N$, with boundary convention $T_{N+1} := 0$, so that $b_k = k(T_k - T_{k+1})$ for all $1 \le k \le N$. Although $C_N$ and $C_N^{\top}$ share identical singular values (hence $\|C_N^{\top}\|_2^2 = \|C_N\|_2^2 < 4$), the dual deficit identity acquires a distinct weight profile $(2k+1)^{-1}$, a cubic boundary penalty $\frac{8N^3}{2N+1}T_N^2$, and the \emph{reciprocal} Wallis extremal.
+
+\begin{theorem}[Exact Finite-$N$ Copson Dual $L^2$ Deficit and Reciprocal Wallis Rigidity]\label{thm:copson}
+For every integer $N \ge 1$ and every $b \in \R^N$ with tail sums $T_k = \sum_{n=k}^N b_n/n$ ($T_{N+1} = 0$):
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Exact finite-$N$ Copson deficit identity.}
+  \begin{equation}\label{eq:copson_deficit}
+    4\sum_{k=1}^N b_k^2 - \sum_{k=1}^N T_k^2
+    = \frac{8N^3}{2N+1}\,T_N^2 + \sum_{k=1}^N \frac{T_k^2}{2k + 1}
+      + \sum_{k=1}^{N-1} 2k(2k+1)\left(T_{k+1} - \frac{2k}{2k+1}\,T_k\right)^2.
+  \end{equation}
+  \item[\textnormal{(b)}] \emph{Strengthened Copson inequality and exact reciprocal Wallis rigidity.}
+  \begin{equation}\label{eq:copson_strengthened}
+    \sum_{k=1}^N \left(1 + \frac{1}{2k+1}\right) T_k^2 + \frac{8N^3}{2N+1}\,T_N^2 \le 4\sum_{k=1}^N b_k^2,
+  \end{equation}
+  with equality for a given $N \ge 1$ if and only if $T_k = T_1 \prod_{j=1}^{k-1} \frac{2j}{2j+1} = T_1\,\frac{(2k-2)!!}{(2k-1)!!}$ for all $1 \le k \le N$ (equivalently $b_k = T_1 \frac{k}{2k+1}\frac{(2k-2)!!}{(2k-1)!!}$ for $1 \le k < N$ and $b_N = N T_N$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Introduce the telescoping sequence $c_k := 2(k-1)$ for $1 \le k \le N+1$. Because $c_1 = 0$ and $T_{N+1} = 0$, the telescoping sum vanishes identically:
+\[
+  \sum_{k=1}^N \bigl(c_{k+1} T_{k+1}^2 - c_k T_k^2\bigr) = c_{N+1} T_{N+1}^2 - c_1 T_1^2 = 0.
+\]
+Substituting $b_k = k(T_k - T_{k+1})$ into the $k$-th summand gives the exact algebraic identity
+\begin{align*}
+  4k^2(T_k - T_{k+1})^2 &- T_k^2 + 2k T_{k+1}^2 - 2(k-1)T_k^2 \\
+  &= (4k^2 - 2k + 1)T_k^2 - 8k^2 T_k T_{k+1} + 2k(2k+1)T_{k+1}^2 \\
+  &= 2k(2k+1)\left(T_{k+1} - \frac{2k}{2k+1}\,T_k\right)^2
+     + \left(4k^2 - 2k + 1 - \frac{8k^3}{2k+1}\right)T_k^2.
+\end{align*}
+The residual coefficient simplifies identically to $\frac{(4k^2-2k+1)(2k+1) - 8k^3}{2k+1} = \frac{1}{2k+1}$. Summing over $k = 1,\dots,N$ and separating the $k = N$ square term (where $T_{N+1} = 0$ yields $2N(2N+1)\bigl(\frac{2N}{2N+1}T_N\bigr)^2 = \frac{8N^3}{2N+1}T_N^2$) proves~\eqref{eq:copson_deficit}. Dropping the $N-1$ interior squares gives~\eqref{eq:copson_strengthened}, with equality iff $T_{k+1} = \frac{2k}{2k+1}T_k$ for all $1 \le k \le N-1$, i.e., the reciprocal Wallis sequence $T_k = T_1 \frac{(2k-2)!!}{(2k-1)!!}$.
+\end{proof}
+
+\begin{remark}
+The Hardy and Copson extremals form a Wallis dual pair: $t_n^{\mathrm{Hardy}} \propto \frac{(2n-1)!!}{(2n)!!} \sim (\pi n)^{-1/2}$ whereas $T_k^{\mathrm{Copson}} \propto \frac{(2k-2)!!}{(2k-1)!!} = \frac{1}{2k\,t_k^{\mathrm{Hardy}}} \sim \sqrt{\pi/(4k)}$, so their product satisfies $t_k^{\mathrm{Hardy}} T_k^{\mathrm{Copson}} = \frac{c}{2k}$.
+\end{remark}
+
+% ============================================================================
+\section{Hilbert Matrix Schur--Midpoint Spectral Ceiling and Partial-Fraction Inverse Law}\label{sec:hilbert}
+
+Let $H^{(N)} \in \R^{N\times N}$ denote the $N\times N$ finite Hilbert matrix with entries $H^{(N)}_{jk} = \frac{1}{j + k - 1}$ ($1 \le j, k \le N$)~\cite{Hilbert1894,Schur1911,Choi1983}.
+
+\begin{theorem}[Hilbert Schur--Midpoint Ceiling, Partial-Fraction Sum Law, and Conditioning]\label{thm:hilbert}
+For every integer $N \ge 1$:
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Exact Schur--Hilbert bilinear deficit and closed-form non-asymptotic spectral ceiling.} With positive weights $u_j := (j - \frac{1}{2})^{-1/2}$ and weighted row sums $W_N(j) := \sum_{k=1}^N \frac{1}{j+k-1}\frac{u_k}{u_j}$, every $x \in \R^N$ satisfies the exact nonnegative bilinear deficit identity
+  \begin{equation}\label{eq:hilbert_schur_def}
+    \sum_{j=1}^N W_N(j)\,x_j^2 - x^{\top} H^{(N)} x
+    = \frac{1}{2}\sum_{j=1}^N \sum_{k=1}^N \frac{1}{j+k-1}\left(\sqrt{\frac{u_k}{u_j}}\,x_j - \sqrt{\frac{u_j}{u_k}}\,x_k\right)^2 \ge 0.
+  \end{equation}
+  Moreover, $W_N(j) < 2\arctan\!\sqrt{\frac{N}{j - 1/2}} \le 2\arctan\!\sqrt{2N}$ for every $1 \le j \le N$, yielding the closed-form non-asymptotic spectral ceiling
+  \begin{equation}\label{eq:hilbert_ceiling}
+    \lambda_{\max}(H^{(N)}) < \pi - 2\arctan\!\left(\frac{1}{\sqrt{2N}}\right) < \pi.
+  \end{equation}
+  \item[\textnormal{(b)}] \emph{Exact partial-fraction inverse row-sum law.} The unique solution $v = (H^{(N)})^{-1}\mathbf{1}$ has closed-form integer entries
+  \begin{equation}\label{eq:hilbert_v}
+    v_j = (-1)^{N-j}\,\frac{(N+j-1)!}{((j-1)!)^2\,(N-j)!} \qquad (1 \le j \le N),
+  \end{equation}
+  and its sum equals
+  \begin{equation}\label{eq:hilbert_sum_nsq}
+    \mathbf{1}^{\top} (H^{(N)})^{-1} \mathbf{1} = \sum_{j=1}^N v_j = \sum_{m=1}^N (2m - 1) = N^2.
+  \end{equation}
+  \item[\textnormal{(c)}] \emph{Cauchy determinant recurrence and diagonal conditioning lower bound.} The determinant satisfies
+  \begin{equation}\label{eq:hilbert_det_step}
+    \frac{\det H^{(N+1)}}{\det H^{(N)}} = \frac{1}{(2N+1)\binom{2N}{N}^2},
+  \end{equation}
+  the diagonal entries of the exact integer inverse $(H^{(N)})^{-1}$ are
+  \begin{equation}\label{eq:hilbert_diag}
+    [(H^{(N)})^{-1}]_{kk} = (2k-1)\binom{N+k-1}{N-k}^2 \binom{2k-2}{k-1}^2 \qquad (1 \le k \le N),
+  \end{equation}
+  and the $L^2$ condition number obeys $\kappa_2(H^{(N)}) \ge \max_{1 \le k \le N} [(H^{(N)})^{-1}]_{kk}$ because $\lambda_{\max}(H^{(N)}) \ge H^{(N)}_{11} = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Expanding the square in~\eqref{eq:hilbert_schur_def} and using symmetry of $H^{(N)}_{jk} = (j+k-1)^{-1}$ gives
+\[
+  \frac{1}{2}\sum_{j,k=1}^N \frac{1}{j+k-1}\left(\frac{u_k}{u_j}x_j^2 + \frac{u_j}{u_k}x_k^2 - 2 x_j x_k\right)
+  = \sum_{j=1}^N W_N(j)\,x_j^2 - \sum_{j,k=1}^N \frac{x_j x_k}{j+k-1}.
+\]
+To bound $W_N(j)$, fix $c := j - \frac{1}{2} > 0$ and define $f_c(t) := \frac{1}{(t+c)\sqrt{t}}$ on $(0,\infty)$. Twice differentiating yields
+\begin{equation}\label{eq:fc_conv}
+  f_c''(t) = \frac{3c^2 + 10ct + 15t^2}{4\,t^{5/2}(c+t)^3} > 0 \qquad (\forall\, t > 0).
+\end{equation}
+Because $f_c$ is strictly convex on $(0,\infty)$, the Hermite--Hadamard midpoint inequality gives $f_c(k - \frac{1}{2}) < \int_{k-1}^k f_c(t)\,dt$ for every integer $k \ge 1$. Noting that $f_c(k - \frac{1}{2}) = \frac{1}{(j+k-1)\sqrt{k-1/2}}$ and summing over $k = 1,\dots,N$ yields
+\[
+  W_N(j)
+  = \sqrt{c}\sum_{k=1}^N f_c\!\left(k - \tfrac{1}{2}\right)
+  < \sqrt{c}\int_0^N \frac{dt}{(t+c)\sqrt{t}}
+  = 2\arctan\!\sqrt{\frac{N}{j - \frac{1}{2}}}.
+\]
+Because $j \mapsto \sqrt{N/(j-1/2)}$ is strictly decreasing on $\{1,\dots,N\}$, we have
+\[
+  \max_{1\le j\le N} W_N(j) < 2\arctan\!\sqrt{2N} = \pi - 2\arctan\!\left(\frac{1}{\sqrt{2N}}\right).
+\]
+Applying~\eqref{eq:hilbert_schur_def} to a unit principal eigenvector of $H^{(N)}$ establishes~\eqref{eq:hilbert_ceiling}.
+
+\emph{Part (b).} Define the rational function $R_N(x) := \prod_{m=1}^N \frac{x - m}{x + m - 1}$. Because $R_N(x) \to 1$ as $|x| \to \infty$ and its poles are simple at $x = 1 - j$ ($1 \le j \le N$), partial fractions give
+\[
+  R_N(x) = 1 - \sum_{j=1}^N \frac{v_j}{x + j - 1}, \qquad v_j := -\Res_{x = 1 - j} R_N(x).
+\]
+Evaluating $R_N(i) = 0$ for each $i \in \{1,\dots,N\}$ gives $\sum_{j=1}^N \frac{v_j}{i+j-1} = 1$, i.e., $H^{(N)} v = \mathbf{1}$. Computing the residue at $x = 1 - j$ yields
+\[
+  v_j = -\frac{\prod_{m=1}^N (1 - j - m)}{\prod_{m \ne j} (m - j)}
+      = -\frac{(-1)^N (N+j-1)! / (j-1)!}{(-1)^{j-1} (j-1)!\,(N-j)!}
+      = (-1)^{N-j}\,\frac{(N+j-1)!}{((j-1)!)^2 (N-j)!},
+\]
+proving~\eqref{eq:hilbert_v}. Finally, comparing the $x^{-1}$ Laurent coefficient of $1 - R_N(x)$ as $x \to \infty$ gives
+\[
+  \sum_{j=1}^N v_j
+  = \lim_{x\to\infty} x\bigl(1 - R_N(x)\bigr)
+  = \sum_{m=1}^N \bigl(m - (-(m-1))\bigr)
+  = \sum_{m=1}^N (2m - 1) = N^2.
+\]
+
+\emph{Part (c).} Applying Cauchy's determinant formula $\det\bigl[(x_i + y_j)^{-1}\bigr] = \frac{\prod_{i<j}(x_j-x_i)(y_j-y_i)}{\prod_{i,j}(x_i+y_j)}$ with $x_i = i$, $y_j = j - 1$ gives $\det H^{(N)} = c_N^4 / c_{2N}$ where $c_N = \prod_{r=1}^{N-1} r!$; taking the ratio for $N+1$ and $N$ yields
+\[
+  \frac{\det H^{(N+1)}}{\det H^{(N)}} = \frac{(N!)^4}{(2N)!\,(2N+1)!} = \frac{1}{(2N+1)\binom{2N}{N}^2}.
+\]
+The classical Cauchy-inverse entry formula~\cite{Todd1954,Choi1983}
+\[
+  [(H^{(N)})^{-1}]_{ij} = (-1)^{i+j}(i+j-1)\binom{N+i-1}{N-j}\binom{N+j-1}{N-i}\binom{i+j-2}{i-1}^2
+\]
+specializes at $i = j = k$ to~\eqref{eq:hilbert_diag}. Since $H^{(N)} \succ 0$ has $H^{(N)}_{11} = 1$, we have $\lambda_{\max}(H^{(N)}) \ge 1$ and $\lambda_{\max}((H^{(N)})^{-1}) \ge \max_k [(H^{(N)})^{-1}]_{kk}$, giving $\kappa_2(H^{(N)}) \ge \max_k [(H^{(N)})^{-1}]_{kk}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=panelA,
+  width=0.43\textwidth,
+  height=5.9cm,
+  ymode=log,
+  xlabel={$x$},
+  ylabel={$|R(x) - e^{-1}(1+1/x)^x|$},
+  title={(a) Carleman Pad\'e Errors},
+  xmin=0.8, xmax=15.5,
+  ymin=8e-8, ymax=3e-2,
+  grid=both,
+  grid style={gray!22},
+  legend pos=north east,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.92},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title style={font=\footnotesize\bfseries}
+]
+\addplot[color=red!75!black, mark=square*, mark size=1.8pt, thick] coordinates {
+  (1,0.014241118) (2,0.0056045907) (3,0.0029894728) (4,0.0018568331) (5,0.0012648956)
+  (6,0.00091692809) (8,0.00054507129) (10,0.00036092778) (12,0.00025649921) (15,0.00016804865)
+};
+\addlegendentry{$W_{\mathrm{YX}}$ ($O(x^{-2})$)}
+\addplot[color=blue!75!black, mark=*, mark size=1.8pt, thick] coordinates {
+  (1,0.0033715524) (2,0.00084268594) (3,0.00032989831) (4,0.00016191782) (5,0.000091186691)
+  (6,0.000056342894) (8,0.000025860486) (10,0.000013946518) (12,0.0000083602515) (15,0.0000044360846)
+};
+\addlegendentry{$W_U$ ($O(x^{-3})$, Thm.~2.1)}
+\addplot[color=teal!75!black, mark=triangle*, mark size=2.1pt, thick] coordinates {
+  (1,0.0014415392) (2,0.00018383246) (3,0.000048464388) (4,0.00001794584) (5,0.0000081165316)
+  (6,0.0000041906488) (8,0.0000014477664) (10,0.00000062603245) (12,0.00000031321417) (15,0.00000013316811)
+};
+\addlegendentry{$W_L$ ($O(x^{-4})$, Thm.~2.1)}
+\end{axis}
+
+\begin{axis}[
+  at={(panelA.east)}, anchor=west, xshift=1.55cm,
+  width=0.43\textwidth,
+  height=5.9cm,
+  xlabel={Dimension $N$},
+  ylabel={Principal eigenvalue / bound},
+  title={(b) Hardy \& Hilbert Spectral Envelopes},
+  xmin=1.5, xmax=25,
+  ymin=0.35, ymax=4.18,
+  grid=both,
+  grid style={gray!22},
+  legend pos=south east,
+  legend style={font=\tiny, fill=white, fill opacity=0.92, legend columns=2},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title style={font=\footnotesize\bfseries}
+]
+\addplot[color=blue!75!black, dashed, mark=triangle*, mark size=1.7pt, thick] coordinates {
+  (2,3.0) (3,3.333333) (4,3.5) (6,3.666667) (8,3.75) (12,3.833333) (16,3.875) (24,3.916667)
+};
+\addlegendentry{$4 - 2/N$}
+\addplot[color=blue!75!black, mark=*, mark size=1.8pt, thick] coordinates {
+  (2,1.309017) (3,1.492094) (4,1.618717) (6,1.789405) (8,1.903790) (12,2.054631) (16,2.154169) (24,2.284166)
+};
+\addlegendentry{$\lambda_{\max}(B^{(N)})$}
+\addplot[color=blue!45!cyan, dotted, mark=diamond*, mark size=1.7pt, thick] coordinates {
+  (2,1.223858) (3,1.369326) (4,1.475007) (6,1.623444) (8,1.726413) (12,1.866005) (16,1.960228) (24,2.085461)
+};
+\addlegendentry{LB Thm.~3.1}
+\addplot[color=red!75!black, dashed, mark=square*, mark size=1.6pt, thick] coordinates {
+  (2,2.214297) (3,2.366399) (4,2.461919) (6,2.579523) (8,2.651635) (12,2.738877) (16,2.791655) (24,2.854898)
+};
+\addlegendentry{UB Thm.~5.1}
+\addplot[color=red!75!black, mark=o, mark size=1.8pt, thick] coordinates {
+  (2,1.267592) (3,1.408319) (4,1.500214) (6,1.618900) (8,1.695939) (12,1.795372) (16,1.860036) (24,1.943771)
+};
+\addlegendentry{$\lambda_{\max}(H^{(N)})$}
+\end{axis}
+\end{tikzpicture}
+\caption{30-digit \texttt{mpmath}-verified plots of our non-asymptotic bounds. (a)~Approximation error of our continued-fraction Pad\'e upper ($W_U$, $O(x^{-3})$) and lower ($W_L$, $O(x^{-4})$) weights for $e^{-1}(1+1/x)^x$ against Yang--Xie's $W_{\mathrm{YX}}$ ($O(x^{-2})$). (b)~Two-sided Hardy/Copson spectral sandwich (Theorem~\ref{thm:hardy}d) and closed-form Hilbert midpoint-convexity ceiling $\pi - 2\arctan((2N)^{-1/2})$ (Theorem~\ref{thm:hilbert}a) for $N \in [2,24]$.}\label{fig:envelopes}
+\end{figure}
+
+% ============================================================================
+\section{Opial--Beesack--Lasota Exact SOS Deficits and Sharp Even/Odd Two-Endpoint Law}\label{sec:opial}
+
+We turn to Opial's inequality~\cite{Opial1960,Olech1960,Beesack1962} and its discrete analogues~\cite{Wong1967,Lasota1968,AgarwalPang1995}. In the continuous setting, for $f \in H^1(0,h)$ with $f(0) = 0$, setting $F(t) := \int_0^t |f'(s)|\,ds \ge |f(t)|$ and $\overline{|f'|} := \frac{1}{h}\int_0^h |f'(s)|\,ds$ yields the exact nonnegative deficit identity
+\begin{equation}\label{eq:opial_cont_1end}
+  \frac{h}{2}\int_0^h |f'(t)|^2\,dt - \int_0^h |f(t)|\,|f'(t)|\,dt
+  = \int_0^h \bigl(F(t) - |f(t)|\bigr)|f'(t)|\,dt
+    + \frac{h}{2}\int_0^h \bigl(|f'(t)| - \overline{|f'|}\bigr)^2\,dt \ge 0,
+\end{equation}
+and for two-endpoint boundary conditions $f(0) = f(h) = 0$, splitting at $h/2$ gives the exact constant $h/4$ as the sum of two half-interval sign-oscillation and slope-variance deficits.
+
+In the discrete setting, let $x_0, x_1, \dots, x_N \in \R$ with forward increments $d_k := x_k - x_{k-1}$ ($1 \le k \le N$). For one-endpoint ($x_0 = 0$) sequences, let $X_k := \sum_{j=1}^k |d_j| \ge |x_k|$ ($X_0 := 0$). While one-sided discrete sums $\sum |x_k||d_k|$ and $\sum |x_{k-1}||d_k|$ exhibit asymmetry $(N+1)/2$ vs.\ $(N-1)/2$, the \emph{symmetric midpoint} discrete Opial functional $\sum_{k=1}^N \frac{|x_{k-1}|+|x_k|}{2}|d_k|$ restores exact time-reversal symmetry and admits a sharp universal even/odd two-endpoint constant for every $N \ge 2$.
+
+\begin{theorem}[Exact Discrete Opial SOS Deficits and Sharp Even/Odd Two-Endpoint Law]\label{thm:opial}
+Let $N \ge 1$ and $x_0, x_1, \dots, x_N \in \R$ with increments $d_k = x_k - x_{k-1}$.
+\begin{enumerate}
+  \item[\textnormal{(a)}] \emph{Exact 1-endpoint right, left, and midpoint SOS deficit identities ($x_0 = 0$).} Setting $X_k = \sum_{j=1}^k |d_j|$,
+  \begin{align}
+    \frac{N+1}{2}\sum_{k=1}^N d_k^2 - \sum_{k=1}^N |x_k|\,|d_k|
+    &= \sum_{k=1}^N \bigl(X_k - |x_k|\bigr)|d_k| + \frac{1}{2}\sum_{1 \le i < j \le N}\bigl(|d_i| - |d_j|\bigr)^2 \ge 0, \label{eq:opial_1r}\\
+    \frac{N-1}{2}\sum_{k=1}^N d_k^2 - \sum_{k=1}^N |x_{k-1}|\,|d_k|
+    &= \sum_{k=1}^N \bigl(X_{k-1} - |x_{k-1}|\bigr)|d_k| + \frac{1}{2}\sum_{1 \le i < j \le N}\bigl(|d_i| - |d_j|\bigr)^2 \ge 0, \label{eq:opial_1l}\\
+    \begin{split}
+    \frac{N}{2}\sum_{k=1}^N d_k^2 - \sum_{k=1}^N \frac{|x_{k-1}|+|x_k|}{2}\,|d_k|
+    &= \sum_{k=1}^N \left(\frac{X_{k-1}+X_k}{2} - \frac{|x_{k-1}|+|x_k|}{2}\right)|d_k| \\
+    &\quad + \frac{1}{2}\sum_{1 \le i < j \le N}\bigl(|d_i| - |d_j|\bigr)^2 \ge 0.
+    \end{split} \label{eq:opial_1m}
+  \end{align}
+  In all three identities, equality holds if and only if $d_1 = d_2 = \dots = d_N$ (i.e., $x_k = c\cdot k$).
+  \item[\textnormal{(b)}] \emph{Sharp two-endpoint symmetric midpoint Opial inequality for all $N \ge 2$ ($x_0 = x_N = 0$).} For every integer $N \ge 2$ (both even and odd) and every $x \in \R^{N+1}$ with $x_0 = x_N = 0$,
+  \begin{equation}\label{eq:opial_2end}
+    \begin{aligned}
+      \sum_{k=1}^N \frac{|x_{k-1}| + |x_k|}{2}\,|x_k - x_{k-1}|
+      &\le C_N^{\mathrm{mid}}\sum_{k=1}^N (x_k - x_{k-1})^2, \\
+      C_N^{\mathrm{mid}} := \frac{\lfloor N/2\rfloor \lceil N/2\rceil}{N}
+      &= \begin{cases}
+        \dfrac{N}{4} & (N \text{ even}), \\[8pt]
+        \dfrac{N^2 - 1}{4N} & (N \text{ odd}).
+      \end{cases}
+    \end{aligned}
+  \end{equation}
+  The constant $C_N^{\mathrm{mid}}$ is sharp for every $N \ge 2$, with equality attained by the tent sequence rising in $a \in \{\lfloor N/2\rfloor, \lceil N/2\rceil\}$ equal steps of $c/a$ to peak $c$ and falling in $b = N - a$ equal steps of $-c/b$ back to $0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} Let $g_k := |d_k| \ge 0$, so $X_k = \sum_{j=1}^k g_j$. Telescoping squares gives $2\sum_{k=1}^N X_k g_k = X_N^2 + \sum_{k=1}^N g_k^2$ and $2\sum_{k=1}^N X_{k-1} g_k = X_N^2 - \sum_{k=1}^N g_k^2$. Combining either identity with Lagrange's identity $N\sum_{k=1}^N g_k^2 - X_N^2 = \sum_{1 \le i < j \le N} (g_i - g_j)^2$ yields~\eqref{eq:opial_1r} and~\eqref{eq:opial_1l}, and their average gives~\eqref{eq:opial_1m}. Since $|x_k| \le X_k$ with equality iff all nonzero $d_j$ ($j \le k$) share the same sign, equality in any of~\eqref{eq:opial_1r}--\eqref{eq:opial_1m} holds iff $d_1 = \dots = d_N$.
+
+\emph{Part (b).} We establish~\eqref{eq:opial_2end} via a five-step exact nonnegative decomposition valid simultaneously for even and odd $N \ge 2$:
+\begin{enumerate}
+  \item \emph{Edgewise sign-flip reduction ($y_k := |x_k|$).} Note that $C_N^{\mathrm{mid}} \ge 1/2$ for every $N \ge 2$ (with equality at $N = 2$). On any edge with $x_{k-1} x_k \ge 0$, replacing $(x_{k-1}, x_k)$ by $(y_{k-1}, y_k)$ leaves both $d_k^2$ and $\frac{|x_{k-1}|+|x_k|}{2}|d_k|$ unchanged. On any sign-crossing edge ($x_{k-1} x_k < 0$), set $M := \max(y_{k-1}, y_k) \ge m := \min(y_{k-1}, y_k) \ge 0$. A direct expansion gives
+  \begin{align*}
+    \Bigl[C_N^{\mathrm{mid}}(x_k - x_{k-1})^2 &- \tfrac{y_{k-1}+y_k}{2}|x_k - x_{k-1}|\Bigr]
+    - \Bigl[C_N^{\mathrm{mid}}(y_k - y_{k-1})^2 - \tfrac{y_{k-1}+y_k}{2}|y_k - y_{k-1}|\Bigr] \\
+    &= m\Bigl((4 C_N^{\mathrm{mid}} - 2)M + (M - m)\Bigr) \ge 0.
+  \end{align*}
+  Summing over $k = 1,\dots,N$ reduces~\eqref{eq:opial_2end} to the nonnegative boundary-zero sequence $y_k = |x_k| \ge 0$ with $y_0 = y_N = 0$.
+
+  \item \emph{Rising/falling partition.} Partition $\{1,\dots,N\} = A \sqcup B$ into rising steps $A := \{k : y_k \ge y_{k-1}\}$ (cardinality $a$) and strictly falling steps $B := \{k : y_k < y_{k-1}\}$ (cardinality $b$, so $a + b = N$). Define $\Delta_k^+ := (y_k - y_{k-1})\mathbf{1}_{k \in A} \ge 0$, $\Delta_k^- := (y_{k-1} - y_k)\mathbf{1}_{k \in B} \ge 0$, and total variations $P := \sum_{k=1}^N \Delta_k^+$, $Q := \sum_{k=1}^N \Delta_k^-$. Because $y_0 = y_N = 0$, telescoping gives $P - Q = y_N - y_0 = 0$, hence $P = Q$.
+
+  \item \emph{Exact rising and falling variation domination.} Let $P_j := \sum_{i \le j} \Delta_i^+$ and $Q_j := \sum_{i \le j} \Delta_i^- \ge 0$, so $y_j = P_j - Q_j$. For every $k \in A$, we have $Q_k = Q_{k-1}$, hence $\frac{y_{k-1}+y_k}{2} = \frac{P_{k-1}+P_k}{2} - Q_{k-1}$. Summing over $k \in A$ yields the exact identity
+  \[
+    \frac{1}{2}P^2 - \sum_{k \in A} \frac{y_{k-1}+y_k}{2}\,\Delta_k^+ = \sum_{k \in A} Q_{k-1}\,\Delta_k^+ \ge 0.
+  \]
+  Reversing indices via $z_k := y_{N-k}$ ($z_0 = z_N = 0$) gives the symmetric identity
+  \[
+    \frac{1}{2}Q^2 - \sum_{k \in B} \frac{y_{k-1}+y_k}{2}\,\Delta_k^- = \sum_{k \in B} R_k\,\Delta_k^- \ge 0,
+  \]
+  where $R_k := \sum_{i > k} \Delta_i^+ \ge 0$. Adding the two identities and using $P = Q$ gives
+  \begin{equation}\label{eq:unimodal_deficit}
+    \sum_{k=1}^N \frac{y_{k-1}+y_k}{2}\,|y_k - y_{k-1}|
+    = P^2 - \sum_{k \in A} Q_{k-1}\,\Delta_k^+ - \sum_{k \in B} R_k\,\Delta_k^- \le P^2.
+  \end{equation}
+
+  \item \emph{Subset Cauchy--Schwarz.} Applying Cauchy--Schwarz separately on $A$ and $B$ gives $P^2 \le a\sum_{k\in A}(\Delta_k^+)^2$ and $P^2 = Q^2 \le b\sum_{k\in B}(\Delta_k^-)^2$. Multiplying by $b$ and $a$ respectively and adding (using $a + b = N$) yields
+  \[
+    N P^2 = (a + b) P^2 \le a b \sum_{k=1}^N (y_k - y_{k-1})^2.
+  \]
+
+  \item \emph{Combinatorial balance.} Since $a, b \in \Z_{\ge 0}$ satisfy $a + b = N$, we have $4ab = N^2 - (a - b)^2 \le N^2$ for even $N$ and $4ab \le N^2 - 1$ for odd $N$, i.e., $ab \le \lfloor N/2\rfloor\lceil N/2\rceil$. Combining Steps 1--5 yields
+  \[
+    \sum_{k=1}^N \frac{|x_{k-1}|+|x_k|}{2}\,|x_k - x_{k-1}|
+    \le P^2 \le \frac{ab}{N}\sum_{k=1}^N (y_k - y_{k-1})^2
+    \le C_N^{\mathrm{mid}}\sum_{k=1}^N (x_k - x_{k-1})^2.
+  \]
+\end{enumerate}
+Finally, for the tent sequence rising in $a = \lfloor N/2\rfloor$ steps of $c/a$ and falling in $b = \lceil N/2\rceil$ steps of $-c/b$, we have $y_k \ge 0$, $Q_{k-1}\Delta_k^+ = R_k \Delta_k^- = 0$ (unimodality), constant slope on $A$ and $B$, and $ab/N = C_N^{\mathrm{mid}}$, giving $\sum \frac{y_{k-1}+y_k}{2}|d_k| = c^2$ and $\sum d_k^2 = c^2(1/a + 1/b) = c^2 N/(ab)$, so equality holds identically.
+\end{proof}
+
+\begin{remark}
+Notice how~\eqref{eq:opial_2end} refines the continuous Opial constant $N/4$ (obtained by piecewise-linear interpolation on $[0,N]$ when $x$ has constant sign): for every odd $N = 2m+1$, discreteness of the lattice forces an exact arithmetic reduction from $N/4$ to $(N^2 - 1)/(4N) = \frac{N}{4} - \frac{1}{4N}$, with unique (up to reflection and overall sign) asymmetric tent extremals peaking at $m$ or $m+1$.
+\end{remark}
+
+% ============================================================================
+\section{Formal Verification, Zero-Float Audit, and Scope Boundary}\label{sec:verification}
+
+All algebraic, structural-induction, and discrete-variational components of Theorems~\ref{thm:carleman}--\ref{thm:opial} are independently machine-checked at two verification layers in the accompanying open-source repository:\footnote{\url{https://github.com/lluiseriksson/discrete-integral-hardy-carleman-hilbert-opial-geometry}}
+\begin{enumerate}
+  \item \textbf{Zero-Mathlib Lean~4.36.0 Formalization:}\\
+  The standalone module \code{lean/HardyCarlemanHilbertOpial.lean} proves 26 public theorems compiled with \code{-DwarningAsError=true}, \texttt{0 sorry}, and zero external imports (zero Mathlib), audited 1:1 via \code{lean/AuditAxioms.lean} with only the core axioms \code{[propext, Classical.choice, Quot.sound]} and zero \code{sorryAx}, \code{Lean.ofReduceBool}, or \code{Lean.trustCompiler}. In particular, Theorems~7--9 (finite-$N$ Hardy deficit, strengthened inequality, forward Wallis rigidity), Theorems~14--16 (finite-$N$ Copson deficit, strengthened inequality, reciprocal Wallis rigidity), and Theorems~22--26 (all 1-endpoint Opial SOS deficits and the full five-step proof of the sharp even/odd two-endpoint Theorem~\ref{thm:opial}b for arbitrary $N \ge 2$) are proved by genuine structural induction over $\N$ and arbitrary integer sequences.
+  \item \textbf{AST-Audited Zero-Float SymPy Suite (\code{scripts/verify_zero_float.py} \& \code{tests/test_inequality_geometry.py}):}
+  A self-auditing Python AST guard (\code{ZERO_FLOAT_AST_CLEAN}) verifies zero floating-point literals, zero \code{float()} calls, and zero \code{.evalf()}/\code{.n()} calls. All 6 \texttt{pytest} modules verify exact symbolic derivatives (both numerators and factored denominators), asymptotic series coefficients, finite-$N$ deficit identities, dual Gram inverses/determinants/traces, partial-fraction residue vectors, and exact tent sharpness constants. High-precision 30-digit \texttt{mpmath} coordinates for Figure~\ref{fig:envelopes} are generated separately by \code{scripts/compute_fig1_coords.py}.
+\end{enumerate}
+
+\paragraph{Scope and Verification Boundary.}
+In accordance with transparent formal-verification reporting, we clearly distinguish what is formally proved in zero-Mathlib Lean~4.36.0 from what uses real calculus in the paper prose:
+\begin{itemize}
+  \item \emph{Machine-checked in Lean~4.36.0 for all $N$:} exact Carleman weight product (Theorem~1), Redheffer telescoping (Theorem~2), strict positivity of the $f_U''$ and shifted $g_L''$ numerators and strict ordering $W_L < W_U < W_{\mathrm{YX}}$ (Theorems~3--5), exact finite-$N$ Hardy deficit, strengthened inequality, and forward Wallis zero-square theorem (Theorems~6--9), exact common inverse trace $N(2N^2+1)/3$ (Theorem~12), exact finite-$N$ Copson deficit, strengthened inequality, and reciprocal Wallis zero-square theorem (Theorems~13--16), Hilbert Schur bilinear SOS identity, $f_c''$ numerator positivity, and $\sum_{m=1}^N (2m-1) = N^2$ (Theorems~17, 18, 20), and all discrete Opial 1-endpoint and arbitrary-$N \ge 2$ even/odd 2-endpoint theorems (Theorems~22--26).
+  \item \emph{Machine-checked in Lean~4.36.0 for finite dimensions $N \le 5$ (and symbolically in SymPy for $N \le 6$):} explicit matrix-inverse checks $(A^{(N)})^{-1}A^{(N)} = I_N$, $(B^{(N)})^{-1}B^{(N)} = I_N$, $H^{(N)} v^{(N)} = \mathbf{1}$, $(H^{(N)})^{-1}H^{(N)} = I_N$, and Cauchy determinant step ratios (Theorems~10, 11, 19, 21), with all-$N$ proofs given analytically in Sections~\ref{sec:hardy} and~\ref{sec:hilbert}.
+  \item \emph{Classical real-calculus bridges proved in prose (and symbolically differentiated/integrated in SymPy):} the mean-value/convexity implications from $f_U'' < 0$, $g_L'' > 0$, and $f_c'' > 0$ (together with $\int_0^N f_c(t)\,dt = \frac{2}{\sqrt{c}}\arctan\sqrt{N/c}$), the AM--GM inequality in~\eqref{eq:carleman_deficit}, the integral comparison $j^{-1/2} \ge 2(\sqrt{j+1}-\sqrt{j})$ in~\eqref{eq:hardy_spec_sandwich}, and the continuous Opial identity~\eqref{eq:opial_cont_1end}.
+\end{itemize}
+
+\paragraph{AI Assistance Disclosure.}
+Research exploration, symbolic verification scripting, Lean~4 formalization, and manuscript typesetting were conducted with assistance from Google Antigravity; all theorem statements, proof arguments, Lean~4 axiom audits, and zero-float symbolic verifications were independently verified by the author.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 1:1 traceability map linking all five main theorems to all 26 standalone Lean~4.36.0 theorems (\texttt{HardyCarlemanHilbertOpial.lean}) and all 6 AST-audited zero-float SymPy verifiers (\texttt{verify\_zero\_float.py}).}\label{tab:traceability}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{7.8cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\toprule
+\textbf{Paper Result} & \textbf{Lean 4.36.0 Audited Theorems (26/26)} & \textbf{Zero-Float SymPy Verifier} \\
+\midrule
+Theorem~\ref{thm:carleman} (Carleman--Redheffer \& Pad\'e Envelope) &
+\code{carleman_weight_prod} (Thm.~1), \code{carleman_telescoping_identity} (Thm.~2), \code{carleman_pade_upper_concavity_poly} (Thm.~3), \code{carleman_pade_lower_convexity_poly} (Thm.~4), \code{carleman_pade_sandwich_ordering} (Thm.~5) &
+\code{verify_section2_carleman_pade} (prod $n\le 8$, full $f_U'', g_L''$ quotients, $O(x^{-5})$ series, continued fraction) \\
+\midrule
+Theorem~\ref{thm:hardy} (Hardy Deficit, Forward Wallis \& Dual Gram) &
+\code{hardy_deficit_step_identity} (Thm.~6), \code{hardy_finite_deficit_identity} (Thm.~7), \code{hardy_strengthened_inequality} (Thm.~8), \code{hardy_wallis_extremal_zero_squares} (Thm.~9), \code{hardy_gram_inverse_tridiagonal_check} (Thm.~10), \code{copson_gram_inverse_tridiagonal_check} (Thm.~11), \code{hardy_copson_inverse_trace_closed_form} (Thm.~12) &
+\code{verify_section3_hardy_gram} ($N\le 6$ deficit, forward Wallis RQ, $A^{(N)}, B^{(N)}$ inverses, $\det$, $\Tr$, Frobenius norm) \\
+\midrule
+Theorem~\ref{thm:copson} (Copson Dual Deficit \& Reciprocal Wallis) &
+\code{copson_deficit_step_identity} (Thm.~13), \code{copson_finite_deficit_identity} (Thm.~14), \code{copson_strengthened_inequality} (Thm.~15), \code{copson_reciprocal_wallis_zero_squares} (Thm.~16) &
+\code{verify_section4_copson_dual} ($N\le 6$ dual deficit, reciprocal Wallis annihilation \& RQ) \\
+\midrule
+Theorem~\ref{thm:hilbert} (Hilbert Schur--Midpoint \& Inverse Law) &
+\code{hilbert_schur_bilinear_deficit} (Thm.~17), \code{hilbert_midpoint_convexity_numer} (Thm.~18), \code{hilbert_inverse_row_sum_squares} (Thm.~19), \code{hilbert_odd_sum_equals_n_sq} (Thm.~20), \code{hilbert_cauchy_det_step_and_diag} (Thm.~21) &
+\code{verify_section5_hilbert_matrix} ($f_c''$, $\int_0^N f_c$, $H^{(N)}v=\mathbf{1}$, $\mathbf{1}^{\top}(H^{(N)})^{-1}\mathbf{1}=N^2$, Cauchy step, diagonal) \\
+\midrule
+Theorem~\ref{thm:opial} (Discrete Opial 1-End \& Sharp Even/Odd 2-End) &
+\code{opial_1end_right_deficit} (Thm.~22), \code{opial_1end_left_deficit} (Thm.~23), \code{opial_1end_midpoint_deficit} (Thm.~24), \code{opial_2end_sign_flip_reduction} (Thm.~25), \code{opial_2end_sharp_midpoint_theorem} (Thm.~26) &
+\code{verify_section6_opial_identities} ($N\le 5$ 1-end SOS, sign-flip excess, $N\le 9$ sharp even/odd tent ratios) \\
+\midrule
+Global Audit &
+\code{AuditAxioms.lean} (26/26 core axioms only, \texttt{0 sorry}, \code{-DwarningAsError=true}) &
+\code{assert_zero_float_ast} (\code{ZERO_FLOAT_AST_CLEAN}, 6/6 \texttt{pytest}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\begin{thebibliography}{99}
+
+\bibitem{AgarwalPang1995}
+R.~P. Agarwal and P.~Y.~H. Pang,
+\emph{Opial Inequalities with Applications in Differential and Difference Equations},
+Mathematics and Its Applications, vol.~320, Kluwer Academic Publishers, Dordrecht, 1995.
+
+\bibitem{Beesack1962}
+P.~R. Beesack,
+On an integral inequality of Z.~Opial,
+\emph{Trans. Amer. Math. Soc.} \textbf{104} (1962), 470--475.
+
+\bibitem{Carleman1923}
+T.~Carleman,
+Sur les fonctions quasi-analytiques,
+in \emph{Conf\'erences faites au cinqui\`eme congr\`es des math\'ematiciens scandinaves (Helsinki, 1922)},
+Helsinki, 1923, pp.~181--196.
+
+\bibitem{Choi1983}
+M.-D. Choi,
+Tricks or treats with the Hilbert matrix,
+\emph{Amer. Math. Monthly} \textbf{90} (1983), no.~5, 301--312.
+
+\bibitem{Copson1927}
+E.~T. Copson,
+Note on series of positive terms,
+\emph{J. London Math. Soc.} \textbf{2} (1927), no.~1, 9--12.
+
+\bibitem{Copson1928}
+E.~T. Copson,
+Note on series of positive terms,
+\emph{J. London Math. Soc.} \textbf{3} (1928), no.~1, 49--51.
+
+\bibitem{Elliott1926}
+E.~B. Elliott,
+A simple exposition of some recently proved facts as to convergency,
+\emph{J. London Math. Soc.} \textbf{1} (1926), no.~2, 93--96.
+
+\bibitem{Hardy1920}
+G.~H. Hardy,
+Note on a theorem of Hilbert,
+\emph{Math. Z.} \textbf{6} (1920), 314--317.
+
+\bibitem{Hardy1925}
+G.~H. Hardy,
+Notes on some points in the integral calculus (LX): An inequality between integrals,
+\emph{Messenger of Math.} \textbf{54} (1925), 150--156.
+
+\bibitem{HLP1934}
+G.~H. Hardy, J.~E. Littlewood, and G.~P\'olya,
+\emph{Inequalities},
+Cambridge University Press, Cambridge, 1934.
+
+\bibitem{Hilbert1894}
+D.~Hilbert,
+Ein Beitrag zur Theorie des Legendreschen Polynoms,
+\emph{Acta Math.} \textbf{18} (1894), 155--159.
+
+\bibitem{JohanssonPerssonWedestig2003}
+M.~Johansson, L.-E. Persson, and A.~Wedestig,
+Carleman's inequality---history, proofs and some new generalizations,
+\emph{J. Inequal. Pure Appl. Math.} \textbf{4} (2003), no.~3, Article 53.
+
+\bibitem{KufnerMaligrandaPersson2007}
+A.~Kufner, L.~Maligranda, and L.-E. Persson,
+\emph{The Hardy Inequality: About Its History and Some Related Results},
+Vydavatelsk\'y servis, Pilsen, 2007.
+
+\bibitem{Lasota1968}
+A.~Lasota,
+A discrete boundary value problem,
+\emph{Ann. Polon. Math.} \textbf{20} (1968), 183--190.
+
+\bibitem{Olech1960}
+C.~Olech,
+A simple proof of a certain result of Z.~Opial,
+\emph{Ann. Polon. Math.} \textbf{8} (1960), 61--63.
+
+\bibitem{Opial1960}
+Z.~Opial,
+Sur une in\'egalit\'e,
+\emph{Ann. Polon. Math.} \textbf{8} (1960), 29--32.
+
+\bibitem{Redheffer1967}
+R.~M. Redheffer,
+Recurrent inequalities,
+\emph{Proc. London Math. Soc.} (3) \textbf{17} (1967), 683--699.
+
+\bibitem{Schur1911}
+I.~Schur,
+Bemerkungen zur Theorie der beschr\"ankten Bilinearformen mit unendlich vielen Ver\"anderlichen,
+\emph{J. Reine Angew. Math.} \textbf{140} (1911), 1--28.
+
+\bibitem{Todd1954}
+J.~Todd,
+The condition of the finite segments of the Hilbert matrix,
+in \emph{Contributions to the Solution of Systems of Linear Equations and the Determination of Eigenvalues},
+National Bureau of Standards Applied Mathematics Series, vol.~39, 1954, pp.~109--116.
+
+\bibitem{Wilf1970}
+H.~S. Wilf,
+\emph{Finite Sections of Some Classical Inequalities},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~52, Springer-Verlag, Berlin, 1970.
+
+\bibitem{Wong1967}
+J.~S.~W. Wong,
+A discrete analogue of Opial's inequality,
+\emph{Canad. Math. Bull.} \textbf{10} (1967), no.~1, 115--118.
+
+\bibitem{XieZhong2000}
+Z.-T. Xie and Y.-B. Zhong,
+A best approximation for constant $e$ and an improvement to Hardy's inequality,
+\emph{J. Math. Anal. Appl.} \textbf{252} (2000), 994--998.
+
+\end{thebibliography}
+
+\end{document}

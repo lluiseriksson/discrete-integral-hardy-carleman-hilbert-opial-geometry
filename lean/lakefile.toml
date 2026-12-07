@@ -1,0 +1,7 @@
+name = "hardy-carleman-hilbert-opial"
+version = "1.0.0"
+defaultTargets = ["HardyCarlemanHilbertOpial"]
+
+[[lean_lib]]
+name = "HardyCarlemanHilbertOpial"
+moreLeanArgs = ["-DwarningAsError=true"]
