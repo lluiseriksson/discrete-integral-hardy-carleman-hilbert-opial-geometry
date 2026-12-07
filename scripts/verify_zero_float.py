@@ -45,7 +45,7 @@ def assert_zero_float_ast(filepath: pathlib.Path | None = None) -> dict[str, int
 
 def verify_section2_carleman_pade() -> dict[str, str]:
     """Verify Theorem 2.1: Carleman-Redheffer weights, exact O(x^-3)/O(x^-4) Pade
-    second-derivative quotients, asymptotic series, and ordering below Yang-Xie."""
+    second-derivative quotients, asymptotic series, and ordering below Yang-Debnath."""
     x, u = sp.symbols("x u", positive=True)
 
     # 1. Exact Carleman-Redheffer weight product prod_{k=1}^n k*(1+1/k)^k = (n+1)^n for n=1..8
@@ -104,9 +104,9 @@ def verify_section2_carleman_pade() -> dict[str, str]:
     # 5. Exact strict ordering of rational weights
     w_lo = (144 * x**2 + 60 * x - 5) / (144 * x**2 + 132 * x - 5)
     w_up = (12 * x + 5) / (12 * x + 11)
-    w_yx = (2 * x + 1) / (2 * x + 2)
+    w_yd = (2 * x + 1) / (2 * x + 2)
     diff_1 = sp.factor(w_up - w_lo)
-    diff_2 = sp.factor(w_yx - w_up)
+    diff_2 = sp.factor(w_yd - w_up)
     assert sp.simplify(diff_1 - 30 / ((12 * x + 11) * (144 * x**2 + 132 * x - 5))) == 0
     assert sp.simplify(diff_2 - 1 / (2 * (x + 1) * (12 * x + 11))) == 0
 
@@ -302,8 +302,8 @@ def verify_section6_opial_identities() -> dict[str, str]:
     """Verify Theorem 6.1: Exact 1-endpoint right/left/midpoint SOS deficit identities,
     sign-flip reduction, and exact sharp even/odd 2-endpoint midpoint constant
     floor(N/2)*ceil(N/2)/N achieved by asymmetric/symmetric tents."""
-    # 1. Exact 1-endpoint right/left/midpoint SOS identities for N = 2..5
-    for N in range(2, 6):
+    # 1. Exact 1-endpoint right/left/midpoint SOS identities for N = 1..5
+    for N in range(1, 6):
         ds = sp.symbols(f"d1:{N+1}", positive=True)
         xs = [sum(ds[:k]) for k in range(1, N + 1)]
         xs_l = [sp.Integer(0)] + xs[:-1]
@@ -316,6 +316,30 @@ def verify_section6_opial_identities() -> dict[str, str]:
         assert sp.expand(lhs_r - sos) == 0
         assert sp.expand(lhs_l - sos) == 0
         assert sp.expand(lhs_m - sos) == 0
+
+    # 1b. Signed-increment verification & left-Opial rigidity counterexample d=(c,...,c,-c)
+    for N in range(2, 6):
+        d_signed = [sp.Integer(1)] * (N - 1) + [sp.Integer(-1)]
+        x_s = [sum(d_signed[:k]) for k in range(1, N + 1)]
+        x_sl = [sp.Integer(0)] + x_s[:-1]
+        X_s = [sum(abs(v) for v in d_signed[:k]) for k in range(1, N + 1)]
+        X_sl = [sp.Integer(0)] + X_s[:-1]
+        # Left-Opial deficit vanishes identically for d=(1,...,1,-1)!
+        left_gap = sp.Rational(N - 1, 2) * sum(v**2 for v in d_signed) - sum(
+            abs(x_sl[k]) * abs(d_signed[k]) for k in range(N)
+        )
+        assert left_gap == 0
+        # Right-Opial deficit equals positive sign-oscillation term (X_N - |x_N|)|d_N| = 2 > 0!
+        right_gap = sp.Rational(N + 1, 2) * sum(v**2 for v in d_signed) - sum(
+            abs(x_s[k]) * abs(d_signed[k]) for k in range(N)
+        )
+        right_osc = sum((X_s[k] - abs(x_s[k])) * abs(d_signed[k]) for k in range(N))
+        assert right_gap == right_osc and right_gap == 2
+        # Midpoint-Opial deficit equals 1 > 0!
+        mid_gap = sp.Rational(N, 2) * sum(v**2 for v in d_signed) - sum(
+            sp.Rational(1, 2) * (abs(x_sl[k]) + abs(x_s[k])) * abs(d_signed[k]) for k in range(N)
+        )
+        assert mid_gap == 1
 
     # 2. Sign-flip excess identity for a >= b >= 0 and arbitrary C
     a, b, C = sp.symbols("a b C", nonnegative=True)

@@ -116,12 +116,13 @@ private theorem abs_add_le_int (a b : Int) :
     ((a + b).natAbs : Int) ≤ (a.natAbs : Int) + (b.natAbs : Int) := by
   omega
 
-/-- Exact unreduced rational pair `(num, den)` over `Int` for kernel-fast `decide` matrix checks. -/
+/-- Exact rational pair `(num, den)` over `Int` with defensive nonzero-denominator equality
+    for kernel-fast `decide` matrix checks. -/
 def fadd (a b : Int × Int) : Int × Int := (a.1 * b.2 + b.1 * a.2, a.2 * b.2)
 
 def fmul (a b : Int × Int) : Int × Int := (a.1 * b.1, a.2 * b.2)
 
-def feq (a b : Int × Int) : Bool := a.1 * b.2 == b.1 * a.2
+def feq (a b : Int × Int) : Bool := (a.2 != 0) && (b.2 != 0) && (a.1 * b.2 == b.1 * a.2)
 
 def checkMatInvFrac (N : Nat) (M Minv : Nat → Nat → Int × Int) : Bool :=
   (List.range N).all fun i0 =>
@@ -130,6 +131,28 @@ def checkMatInvFrac (N : Nat) (M Minv : Nat → Nat → Int × Int) : Bool :=
       let j := j0 + 1
       let s := (List.range N).foldl (fun acc k0 => fadd acc (fmul (Minv i (k0 + 1)) (M (k0 + 1) j))) (0, 1)
       feq s (if i = j then (1, 1) else (0, 1))
+
+/-- Remove the `idx`-th element from a list (pure structural recursion for kernel `decide`). -/
+def removeAt : Nat → List Nat → List Nat
+  | _, [] => []
+  | 0, _ :: xs => xs
+  | k + 1, x :: xs => x :: removeAt k xs
+
+/-- Exact structural cofactor determinant of an integer matrix `M : Nat → Nat → Int`. -/
+def detIntAux (M : Nat → Nat → Int) : List Nat → List Nat → Int
+  | [], _ => 1
+  | r :: rs, cols =>
+    (List.range cols.length).foldl
+      (fun acc idx =>
+        let c := cols.getD idx 0
+        let sub := detIntAux M rs (removeAt idx cols)
+        let term := M r c * sub
+        if idx % 2 = 0 then acc + term else acc - term)
+      0
+
+def detInt (N : Nat) (M : Nat → Nat → Int) : Int :=
+  let idxs := (List.range N).map (· + 1)
+  detIntAux M idxs idxs
 
 -- ============================================================================
 -- SECTION 2: Carleman-Redheffer & Sharp (1+1/x)^x Continued-Fraction Pade Envelope
@@ -163,10 +186,13 @@ theorem carleman_weight_prod :
       _ = (n + 2) ^ (n + 1) * (carlemanDenProd n * (n + 1) ^ (n + 1)) := by rw [hpow]
 
 /-- Exact Redheffer telescoping tail sum `∑_{j=0}^{m-1} 1 / ((k + j) * (k + j + 1))`
-    represented as an exact integer fraction `(num, den)`. -/
+    represented as an exact unreduced integer fraction `(num, den)`. -/
 def redhefferFracTail (k : Nat) : Nat → Int × Int
   | 0 => (0, 1)
-  | m + 1 => fadd (redhefferFracTail k m) (1, ((k + m : Nat) : Int) * ((k + m + 1 : Nat) : Int))
+  | m + 1 =>
+    let prev := redhefferFracTail k m
+    let d : Int := ((k + m : Nat) : Int) * ((k + m + 1 : Nat) : Int)
+    (prev.1 * d + prev.2, prev.2 * d)
 
 /-- **Theorem 2** (`carleman_telescoping_identity`):
     Genuine Nat induction proving the exact finite-N Redheffer telescoping weight sum
@@ -180,7 +206,7 @@ theorem carleman_telescoping_identity (k : Nat) (hk : 1 ≤ k) :
   | 0 => by simp [redhefferFracTail]
   | m + 1 => by
     have ⟨ih1, ih2⟩ := carleman_telescoping_identity k hk m
-    unfold redhefferFracTail fadd
+    unfold redhefferFracTail
     dsimp only
     constructor
     · have hkm1 : (((k + (m + 1) : Nat) : Int)) = ((k + m : Nat) : Int) + 1 := by omega
@@ -237,11 +263,15 @@ theorem carleman_pade_lower_convexity_poly (u q : Int) (hu : 0 ≤ u) (hq : 0 < 
   omega
 
 /-- **Theorem 5** (`carleman_pade_sandwich_ordering`):
-    Exact homogeneous cross-multiplied strict ordering for all `x = p/q > 0` (`p, q > 0`):
+    Exact homogeneous denominator-positivity and cross-multiplied strict ordering for all
+    `x = p/q ≥ 1` (`0 < q ≤ p`):
+    `0 < 144 p^2 + 132 p q - 5 q^2`, `0 < 12 p + 11 q`, and
     `(144x^2 + 60x - 5)/(144x^2 + 132x - 5) < (12x + 5)/(12x + 11) < (2x + 1)/(2x + 2)`,
     with exact constant gaps `30 q^3 > 0` and `q^2 > 0` placing our `O(x^-3)` Carleman upper
-    weight strictly below Yang-Xie's `1 - 1/(2x + 2)` and strictly above our `O(x^-4)` lower weight. -/
-theorem carleman_pade_sandwich_ordering (p q : Int) (hq : 0 < q) :
+    weight strictly below Yang-Debnath's `1 - 1/(2x + 2)` and strictly above our `O(x^-4)` lower weight. -/
+theorem carleman_pade_sandwich_ordering (p q : Int) (hq : 0 < q) (hpq : q ≤ p) :
+    0 < 144 * p ^ 2 + 132 * p * q - 5 * q ^ 2 ∧
+    0 < 12 * p + 11 * q ∧
     (144 * p ^ 2 + 60 * p * q - 5 * q ^ 2) * (12 * p + 11 * q)
       < (12 * p + 5 * q) * (144 * p ^ 2 + 132 * p * q - 5 * q ^ 2) ∧
     (12 * p + 5 * q) * (2 * p + 2 * q) < (2 * p + q) * (12 * p + 11 * q) := by
@@ -253,7 +283,19 @@ theorem carleman_pade_sandwich_ordering (p q : Int) (hq : 0 < q) :
     have h : q ^ 3 = q ^ 2 * q := by grind
     rw [h]
     exact Int.mul_pos hq2 hq
-  constructor
+  have hp2_ge : q ^ 2 ≤ p ^ 2 := by
+    have h1 : q * q ≤ p * p := Int.mul_le_mul hpq hpq (by omega) (by omega)
+    have h2 : p ^ 2 = p * p := by grind
+    have h3 : q ^ 2 = q * q := by grind
+    omega
+  have hpq_ge : q ^ 2 ≤ p * q := by
+    have h1 : q * q ≤ p * q := Int.mul_le_mul_of_nonneg_right hpq (by omega)
+    have h3 : q ^ 2 = q * q := by grind
+    omega
+  refine ⟨?_, by omega, ?_, ?_⟩
+  · have h132 : 132 * q ^ 2 ≤ 132 * (p * q) := by omega
+    have hrew : 132 * p * q = 132 * (p * q) := by grind
+    omega
   · have hdiff : (12 * p + 5 * q) * (144 * p ^ 2 + 132 * p * q - 5 * q ^ 2)
         - (144 * p ^ 2 + 60 * p * q - 5 * q ^ 2) * (12 * p + 11 * q) = 30 * q ^ 3 := by grind
     omega
@@ -378,8 +420,8 @@ private theorem hardyScaledRHS_lower_bound (t : Nat → Int) :
 
 /-- **Theorem 8** (`hardy_strengthened_inequality`):
     For EVERY `N ≥ 1` and arbitrary `t : Nat → Int` (with `a_n = n*t_n - (n-1)*t_{n-1}`),
-    proves the strengthened finite-N Hardy inequality and unconditional spectral ceiling
-    `λ_max(A^(N)) ≤ 4 - 2/N`:
+    proves the uniform-weight strengthened finite-N Hardy inequality (implied by the per-term
+    deficit identity Theorem 7) and unconditional spectral ceiling `λ_max(A^(N)) ≤ 4 - 2/N`:
     `2*N * ∑_{n=1}^N t_n^2 + 2*N*(2*N - 1)*t_N^2 ≤ 4*(2*N - 1) * ∑_{n=1}^N a_n^2`. -/
 theorem hardy_strengthened_inequality (t : Nat → Int) (N : Nat) (hN : 1 ≤ N) :
     2 * (N : Int) * sum1 (fun n => t n ^ 2) N + 2 * (N : Int) * (2 * (N : Int) - 1) * t N ^ 2
@@ -768,9 +810,9 @@ theorem copson_reciprocal_wallis_zero_squares (N k : Nat) (hk1 : 1 ≤ k) (hkN :
 -- ============================================================================
 
 /-- **Theorem 17** (`hilbert_schur_bilinear_deficit`):
-    Exact rational-free Schur bilinear SOS identity for ANY symmetric positive kernel
-    `K j k = K k j ≥ 0` and positive weights `u j, u k`:
-    cleared by `2 * u_j * u_k`, the symmetric pairwise Schur deficit is an exact square
+    Exact rational-free pairwise summand of the Schur bilinear SOS identity for ANY symmetric
+    nonnegative kernel entry `K ≥ 0` and weights `u_j, u_k`:
+    cleared by `2 * u_j * u_k`, the pairwise Schur deficit is an exact square
     `K * ((u_k^2 * x_j^2 + u_j^2 * x_k^2) - 2 * u_j * u_k * x_j * x_k)
      = K * (u_k * x_j - u_j * x_k)^2 ≥ 0`. -/
 theorem hilbert_schur_bilinear_deficit (K u_j u_k x_j x_k : Int) (hK : 0 ≤ K) :
@@ -848,6 +890,11 @@ def hilbertInvEntry (N i j : Nat) : Int :=
 def hilbertFrac (i j : Nat) : Int × Int :=
   (1, ((i + j - 1 : Nat) : Int))
 
+/-- Integer-scaled Hilbert matrix `M^(N)_{ij} = 2520 / (i + j - 1)` for `1 ≤ i, j ≤ 5`
+    (since `2520 = lcm(1,...,9)` divides every `i + j - 1 ≤ 9` cleanly, `det M^(N) = 2520^N det H^(N)`). -/
+def hilbertScaledInt (i j : Nat) : Int :=
+  ((2520 / (i + j - 1) : Nat) : Int)
+
 def checkHilbertInvAndStepFrac (N : Nat) : Bool :=
   let invOk := checkMatInvFrac N hilbertFrac (fun i j => (hilbertInvEntry N i j, 1))
   let diagOk := (List.range N).all fun k0 =>
@@ -856,16 +903,23 @@ def checkHilbertInvAndStepFrac (N : Nat) : Bool :=
       (((2 * k - 1) * binom (N + k - 1) (N - k) * binom (N + k - 1) (N - k)
          * binom (2 * k - 2) (k - 1) * binom (2 * k - 2) (k - 1) : Nat) : Int)
     hilbertInvEntry N k k == dForm
-  let stepDenomOk :=
-    ((2 * N + 1) * binom (2 * N) N * binom (2 * N) N) ==
-      (2 * N + 1) * (fact (2 * N) / (fact N * fact N)) ^ 2
-  invOk && diagOk && stepDenomOk
+  let detStepOk :=
+    if N < 5 then
+      let dN := detInt N hilbertScaledInt
+      let dNp1 := detInt (N + 1) hilbertScaledInt
+      let denomStep : Int := (((2 * N + 1) * binom (2 * N) N * binom (2 * N) N : Nat) : Int)
+      (dN > 0) && (dNp1 * denomStep == 2520 * dN)
+    else
+      detInt 5 hilbertScaledInt * 266716800000 == (2520 : Int) ^ 5
+  invOk && diagOk && detStepOk
 
 /-- **Theorem 21** (`hilbert_cauchy_det_step_and_diag`):
     Exact verification for `N = 1, 2, 3, 4, 5` of the closed-form integer inverse
     `(H^(N))^{-1} H^(N) = I_N`, exact diagonal formula
-    `[(H^(N))^{-1}]_{kk} = (2k-1) C(N+k-1, N-k)^2 C(2k-2, k-1)^2`, and Cauchy determinant
-    step denominator `(2N+1) C(2N, N)^2`. -/
+    `[(H^(N))^{-1}]_{kk} = (2k-1) C(N+k-1, N-k)^2 C(2k-2, k-1)^2`, exact determinant
+    `det H^(5) = 1/266716800000`, and genuine exact Cauchy determinant step ratios
+    `det H^(N+1) / det H^(N) = 1 / ((2N+1) C(2N, N)^2)` for `N = 1, 2, 3, 4` via `detInt`
+    on `2520 * H^(N)`. -/
 theorem hilbert_cauchy_det_step_and_diag :
     checkHilbertInvAndStepFrac 1 = true ∧
     checkHilbertInvAndStepFrac 2 = true ∧
@@ -1024,20 +1078,44 @@ theorem opial_1end_left_deficit (d : Nat → Int) (N : Nat) :
   omega
 
 /-- **Theorem 24** (`opial_1end_midpoint_deficit`):
-    Exact 1-endpoint symmetric midpoint Opial inequality for ALL `N : Nat` and arbitrary
-    `d : Nat → Int`, obtained by averaging Theorems 22 and 23:
-    `∑_{k=1}^N (|x_{k-1}| + |x_k|) * |d_k| ≤ N * ∑_{k=1}^N d_k^2`. -/
+    Exact 1-endpoint symmetric midpoint Opial SOS deficit identity AND inequality for ALL
+    `N : Nat` and arbitrary `d : Nat → Int`, obtained by summing Theorems 22 and 23:
+    `2*N * ∑_{k=1}^N d_k^2 - 2 * ∑_{k=1}^N (|x_{k-1}| + |x_k|) * |d_k|
+     = 2 * ∑_{k=1}^N ((X_{k-1} + X_k) - (|x_{k-1}| + |x_k|)) * |d_k|
+       + 2 * ∑_{1 ≤ i < j ≤ N} (|d_i| - |d_j|)^2 ≥ 0`. -/
 theorem opial_1end_midpoint_deficit (d : Nat → Int) (N : Nat) :
+    2 * (N : Int) * sum1 (fun k => d k ^ 2) N
+        - 2 * sum1 (fun k => (((sum1 d (k - 1)).natAbs : Int) + ((sum1 d k).natAbs : Int))
+              * ((d k).natAbs : Int)) N
+      = 2 * sum1 (fun k =>
+          ((sum1 (fun j => ((d j).natAbs : Int)) (k - 1) + sum1 (fun j => ((d j).natAbs : Int)) k)
+            - (((sum1 d (k - 1)).natAbs : Int) + ((sum1 d k).natAbs : Int)))
+          * ((d k).natAbs : Int)) N
+        + 2 * sumPairs (fun i j => (((d i).natAbs : Int) - ((d j).natAbs : Int)) ^ 2) N ∧
     sum1 (fun k => (((sum1 d (k - 1)).natAbs : Int) + ((sum1 d k).natAbs : Int))
         * ((d k).natAbs : Int)) N
       ≤ (N : Int) * sum1 (fun k => d k ^ 2) N := by
-  have ⟨_, hr⟩ := opial_1end_right_deficit d N
-  have ⟨_, hl⟩ := opial_1end_left_deficit d N
+  have ⟨hid_r, hr⟩ := opial_1end_right_deficit d N
+  have ⟨hid_l, hl⟩ := opial_1end_left_deficit d N
   have hsum := sum1_add_mul
     (fun k => ((sum1 d (k - 1)).natAbs : Int))
     (fun k => ((sum1 d k).natAbs : Int))
     (fun k => ((d k).natAbs : Int)) N
-  rw [hsum]; grind
+  have hdef_sum : sum1 (fun k =>
+      ((sum1 (fun j => ((d j).natAbs : Int)) (k - 1) + sum1 (fun j => ((d j).natAbs : Int)) k)
+        - (((sum1 d (k - 1)).natAbs : Int) + ((sum1 d k).natAbs : Int)))
+      * ((d k).natAbs : Int)) N
+      = sum1 (fun k => (sum1 (fun j => ((d j).natAbs : Int)) (k - 1)
+            - ((sum1 d (k - 1)).natAbs : Int)) * ((d k).natAbs : Int)) N
+        + sum1 (fun k => (sum1 (fun j => ((d j).natAbs : Int)) k
+            - ((sum1 d k).natAbs : Int)) * ((d k).natAbs : Int)) N := by
+    clear hid_r hr hid_l hl hsum
+    induction N with
+    | zero => simp [sum1]
+    | succ m ih => simp only [sum1, ih]; grind
+  constructor
+  · rw [hsum, hdef_sum]; grind
+  · rw [hsum]; grind
 
 /-- **Theorem 25** (`opial_2end_sign_flip_reduction`):
     Universal edge-level sign-flip reduction lemma for ANY `2C = num/den ≥ 1` (i.e. `num ≥ den > 0`,

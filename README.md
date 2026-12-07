@@ -1,6 +1,6 @@
 # Exact Discrete-to-Integral Inequality Geometry
 
-Machine-checked formal verification (**26/26 standalone zero-Mathlib Lean 4.36.0 theorems**, `-DwarningAsError=true`, `0 sorry`, core/zero axioms only) and **AST-audited zero-float SymPy** suite accompanying the manuscript:
+Machine-checked formal verification (**26/26 standalone zero-Mathlib Lean 4.36.0 theorems**, `-DwarningAsError=true`, `0 sorry`, core axioms only) and **AST-audited zero-float SymPy** suite accompanying the manuscript:
 
 > **Exact Discrete-to-Integral Inequality Geometry: Carleman–Redheffer Padé Refinements, Finite-$N$ Hardy and Copson Dual Deficit Identities, Hilbert Matrix Schur–Midpoint Spectral Envelopes, and Sharp Even/Odd Two-Endpoint Discrete Opial Inequalities**
 > Lluis Eriksson (Independent Researcher, Östersund, Sweden)
@@ -10,7 +10,7 @@ Machine-checked formal verification (**26/26 standalone zero-Mathlib Lean 4.36.0
 1. **Carleman–Redheffer Exact Finite-$N$ Deficit & Sharp $O(x^{-3})/O(x^{-4})$ Continued-Fraction Padé Envelope (Theorem 2.1):**
    Exact finite-$N$ Carleman–Redheffer deficit identity with weights $c_k = k(1+1/k)^k$, paired with the two-sided rational continued-fraction envelope
    $$e\frac{144x^2 + 60x - 5}{144x^2 + 132x - 5} < \left(1 + \frac{1}{x}\right)^x < e\frac{12x + 5}{12x + 11} < e\frac{2x + 1}{2x + 2} \qquad (x \ge 1),$$
-   strictly improving Yang–Xie's $O(x^{-2})$ upper weight to $O(x^{-3})$ and establishing a complementary $O(x^{-4})$ lower bound via all-positive shifted second-derivative polynomials.
+   strictly improving Yang–Debnath's $O(x^{-2})$ upper weight to $O(x^{-3})$ and establishing a complementary $O(x^{-4})$ lower bound via all-positive shifted second-derivative polynomials.
 
 2. **Exact Finite-$N$ Discrete Hardy $L^2$ Deficit Identity, Forward Wallis Rigidity, & Dual Hardy–Copson Tridiagonal-Inverse Gram Matrices (Theorem 3.1):**
    Exact finite-$N$ Hardy deficit identity

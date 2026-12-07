@@ -6,19 +6,19 @@ import mpmath as mp
 
 mp.mp.dps = 30
 
-print("=== PANEL A: CARLEMAN (1+1/x)^x / e RELATIVE ERRORS (x = 1..15) ===")
+print("=== PANEL A: CARLEMAN (1+1/x)^x / e ABSOLUTE ERRORS (x = 1..15) ===")
 xs = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15]
 for x in xs:
     xv = mp.mpf(x)
     exact = (1 + 1 / xv) ** xv / mp.e
-    w_yx = (2 * xv + 1) / (2 * xv + 2)
+    w_yd = (2 * xv + 1) / (2 * xv + 2)
     w_up = (12 * xv + 5) / (12 * xv + 11)
     w_lo = (144 * xv**2 + 60 * xv - 5) / (144 * xv**2 + 132 * xv - 5)
-    err_yx = abs(w_yx - exact)
+    err_yd = abs(w_yd - exact)
     err_up = abs(w_up - exact)
     err_lo = abs(exact - w_lo)
-    assert w_lo < exact < w_up < w_yx
-    print(f"x={x:2d}: err_YX={mp.nstr(err_yx, 8)} | err_U={mp.nstr(err_up, 8)} | err_L={mp.nstr(err_lo, 8)}")
+    assert w_lo < exact < w_up < w_yd
+    print(f"x={x:2d}: err_YD={mp.nstr(err_yd, 8)} | err_U={mp.nstr(err_up, 8)} | err_L={mp.nstr(err_lo, 8)}")
 
 print("\n=== PANEL B: HARDY/COPSON & HILBERT SPECTRAL SANDWICHES (N = 2,3,4,6,8,12,16,24) ===")
 Ns = [2, 3, 4, 6, 8, 12, 16, 24]
